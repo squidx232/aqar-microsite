@@ -1,0 +1,5 @@
+# Keep private outreach playbook and internal lead tracker local
+leads.csv
+OUTREACH_PLAYBOOK.md
+.DS_Store
+Thumbs.db

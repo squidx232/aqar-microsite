@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Compound Micro-Site | معاينة المشروع</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span id="agency-name" class="brand-name"></span>
+      </div>
+      <div class="topbar-actions">
+        <button id="lang-toggle" class="btn-ghost" type="button">EN</button>
+        <a id="top-wa-btn" class="btn-wa-sm" href="#" target="_blank" rel="noopener">واتساب مباشر</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="badge" id="compound-location"></div>
+        <h1 id="compound-name"></h1>
+        <p id="compound-tagline" class="hero-sub"></p>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label" data-i18n="startPriceLabel">أسعار تبدأ من</span>
+            <strong id="stat-price" class="stat-val"></strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" data-i18n="downPaymentLabel">المقدم</span>
+            <strong id="stat-down" class="stat-val"></strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" data-i18n="installmentsLabel">تقسيط حتى</span>
+            <strong id="stat-years" class="stat-val"></strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label" data-i18n="deliveryLabel">الاستلام</span>
+            <strong id="stat-delivery" class="stat-val"></strong>
+          </div>
+        </div>
+
+        <div class="hero-cta">
+          <a href="#calculator" class="btn-primary" data-i18n="calcCta">احسب قسطك الآن</a>
+          <a id="hero-wa-btn" href="#" target="_blank" rel="noopener" class="btn-secondary" data-i18n="brochureCta">اطلب البروشور والأسعار</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="units">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="unitsTitle">الوحدات المتاحة</h2>
+          <p data-i18n="unitsSub">اختر نوع الوحدة لحساب المقدم والقسط الشهري فوراً</p>
+        </div>
+        <div id="units-grid" class="units-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="calculator">
+      <div class="container">
+        <div class="calc-card">
+          <div class="calc-header">
+            <h2 data-i18n="calcTitle">حاسبة المقدم والأقساط</h2>
+            <p data-i18n="calcSub">عدّل السعر ونسبة المقدم وعدد السنوات، وابعت التفاصيل مباشرة</p>
+          </div>
+
+          <div class="calc-grid">
+            <div class="calc-controls">
+              <div class="control-group">
+                <div class="control-label">
+                  <span data-i18n="unitPriceLabel">سعر الوحدة (ج.م)</span>
+                  <strong id="price-display"></strong>
+                </div>
+                <input id="price-range" type="range" min="2500000" max="35000000" step="250000" value="6500000" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span data-i18n="dpPercentLabel">نسبة المقدم</span>
+                  <strong id="dp-percent-display">10%</strong>
+                </div>
+                <div class="pill-row" id="dp-pills">
+                  <button type="button" class="pill" data-dp="5">5%</button>
+                  <button type="button" class="pill active" data-dp="10">10%</button>
+                  <button type="button" class="pill" data-dp="15">15%</button>
+                  <button type="button" class="pill" data-dp="20">20%</button>
+                  <button type="button" class="pill" data-dp="25">25%</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <div class="control-label">
+                  <span data-i18n="yearsLabel">فترة السداد</span>
+                  <strong id="years-display">8 سنوات</strong>
+                </div>
+                <div class="pill-row" id="years-pills">
+                  <button type="button" class="pill" data-years="6">6</button>
+                  <button type="button" class="pill" data-years="7">7</button>
+                  <button type="button" class="pill active" data-years="8">8</button>
+                  <button type="button" class="pill" data-years="9">9</button>
+                  <button type="button" class="pill" data-years="10">10</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="calc-results">
+              <div class="result-box">
+                <span data-i18n="dpAmountLabel">قيمة المقدم المطلوب</span>
+                <strong id="dp-amount" class="result-highlight"></strong>
+              </div>
+              <div class="result-row">
+                <div class="result-mini">
+                  <span data-i18n="monthlyLabel">القسط الشهري التقريبي</span>
+                  <strong id="monthly-amount"></strong>
+                </div>
+                <div class="result-mini">
+                  <span data-i18n="quarterlyLabel">القسط الربع سنوي</span>
+                  <strong id="quarterly-amount"></strong>
+                </div>
+              </div>
+
+              <div class="lead-form">
+                <input id="client-name" type="text" placeholder="اسمك (اختياري)" />
+                <button id="send-wa-quote" type="button" class="btn-wa-full">
+                  <span data-i18n="sendQuoteBtn">احجز معاينة / ابعت الخطة على واتساب</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="featuresTitle">مميزات المشروع</h2>
+        </div>
+        <div id="features-grid" class="features-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p id="footer-agency"></p>
+      <p id="preview-note" class="preview-note"></p>
+    </div>
+  </footer>
+
+  <script src="prospects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
