@@ -3,158 +3,230 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">Compound Micro-Site | معاينة المشروع</title>
+  <title id="page-title">معاينة المشروع</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span id="agency-name" class="brand-name"></span>
-      </div>
-      <div class="topbar-actions">
-        <button id="lang-toggle" class="btn-ghost" type="button">EN</button>
-        <a id="top-wa-btn" class="btn-wa-sm" href="#" target="_blank" rel="noopener">واتساب مباشر</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <a href="#top" class="wordmark">
+        <span class="wordmark-mark" aria-hidden="true"></span>
+        <span id="agency-name" class="wordmark-text"></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#units" data-i18n="navUnits">الوحدات</a>
+        <a href="#calculator" data-i18n="navCalc">خطة السداد</a>
+        <a href="#overview" data-i18n="navOverview">المشروع</a>
+      </nav>
+
+      <div class="masthead-actions">
+        <button id="lang-toggle" class="lang-btn" type="button">EN</button>
+        <a id="top-wa-btn" class="header-cta" href="#" target="_blank" rel="noopener">تواصل مباشر</a>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="top">
+    <!-- Asymmetric Architectural Split Hero -->
     <section class="hero">
-      <div class="container hero-inner">
-        <div class="badge" id="compound-location"></div>
-        <h1 id="compound-name"></h1>
-        <p id="compound-tagline" class="hero-sub"></p>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-rule" aria-hidden="true"></span>
+            <span id="compound-location"></span>
+          </div>
 
-        <div class="hero-stats">
-          <div class="stat-card">
-            <span class="stat-label" data-i18n="startPriceLabel">أسعار تبدأ من</span>
-            <strong id="stat-price" class="stat-val"></strong>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label" data-i18n="downPaymentLabel">المقدم</span>
-            <strong id="stat-down" class="stat-val"></strong>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label" data-i18n="installmentsLabel">تقسيط حتى</span>
-            <strong id="stat-years" class="stat-val"></strong>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label" data-i18n="deliveryLabel">الاستلام</span>
-            <strong id="stat-delivery" class="stat-val"></strong>
+          <h1 id="compound-name" class="hero-title"></h1>
+          <p id="compound-tagline" class="hero-lead"></p>
+
+          <dl class="spec-strip">
+            <div class="spec-item">
+              <dt data-i18n="startPriceLabel">تبدأ من</dt>
+              <dd id="stat-price" class="tabular"></dd>
+            </div>
+            <div class="spec-item">
+              <dt data-i18n="downPaymentLabel">المقدم</dt>
+              <dd id="stat-down" class="tabular"></dd>
+            </div>
+            <div class="spec-item">
+              <dt data-i18n="installmentsLabel">السداد</dt>
+              <dd id="stat-years" class="tabular"></dd>
+            </div>
+            <div class="spec-item">
+              <dt data-i18n="deliveryLabel">الاستلام</dt>
+              <dd id="stat-delivery" class="tabular"></dd>
+            </div>
+          </dl>
+
+          <div class="hero-actions">
+            <a href="#calculator" class="btn-solid" data-i18n="calcCta">احسب خطة السداد</a>
+            <a id="hero-wa-btn" href="#" target="_blank" rel="noopener" class="link-arrow">
+              <span data-i18n="brochureCta">اطلب ملف الأسعار الكامل</span>
+              <span class="arrow" aria-hidden="true">←</span>
+            </a>
           </div>
         </div>
 
-        <div class="hero-cta">
-          <a href="#calculator" class="btn-primary" data-i18n="calcCta">احسب قسطك الآن</a>
-          <a id="hero-wa-btn" href="#" target="_blank" rel="noopener" class="btn-secondary" data-i18n="brochureCta">اطلب البروشور والأسعار</a>
-        </div>
+        <figure class="hero-media">
+          <img src="assets/pool.jpg" alt="Modern villa courtyard and pool architecture" fetchpriority="high" />
+          <figcaption class="media-caption">
+            <span class="caption-num">01</span>
+            <span data-i18n="heroCaption">تصميمات معمارية معاصرة وإطلالات مفتوحة</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
+    <!-- Editorial Unit Index (Brochure Price Sheet) -->
     <section class="section" id="units">
       <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="unitsTitle">الوحدات المتاحة</h2>
-          <p data-i18n="unitsSub">اختر نوع الوحدة لحساب المقدم والقسط الشهري فوراً</p>
+        <div class="section-split-head">
+          <div>
+            <span class="section-kicker" data-i18n="unitsKicker">دليل الوحدات والأسعار</span>
+            <h2 class="section-title" data-i18n="unitsTitle">الوحدات المتاحة</h2>
+          </div>
+          <p class="section-note" data-i18n="unitsSub">اختر أي نوع وحدة لتحميل سعرها مباشرة داخل حاسبة الأقساط بالأسفل.</p>
         </div>
-        <div id="units-grid" class="units-grid"></div>
+
+        <div class="ledger" role="list" id="units-list"></div>
       </div>
     </section>
 
-    <section class="section section-alt" id="calculator">
+    <!-- Financial Payment Plan Sheet -->
+    <section class="section section-paper" id="calculator">
       <div class="container">
-        <div class="calc-card">
-          <div class="calc-header">
-            <h2 data-i18n="calcTitle">حاسبة المقدم والأقساط</h2>
-            <p data-i18n="calcSub">عدّل السعر ونسبة المقدم وعدد السنوات، وابعت التفاصيل مباشرة</p>
-          </div>
+        <div class="calc-layout">
+          <div class="calc-intro">
+            <span class="section-kicker" data-i18n="calcKicker">التخطيط المالي</span>
+            <h2 class="section-title" data-i18n="calcTitle">حاسبة المقدم والأقساط</h2>
+            <p class="section-note" data-i18n="calcSub">حدد الميزانية المناسبة وفترة السداد، ثم أرسل الخطة مباشرة لحجز موعد معاينة أو استلام التوافر الفعلي.</p>
 
-          <div class="calc-grid">
             <div class="calc-controls">
-              <div class="control-group">
-                <div class="control-label">
-                  <span data-i18n="unitPriceLabel">سعر الوحدة (ج.م)</span>
-                  <strong id="price-display"></strong>
+              <div class="control-block">
+                <div class="control-meta">
+                  <label for="price-range" data-i18n="unitPriceLabel">قيمة الوحدة</label>
+                  <output id="price-display" class="tabular price-out"></output>
                 </div>
                 <input id="price-range" type="range" min="2500000" max="35000000" step="250000" value="6500000" />
               </div>
 
-              <div class="control-group">
-                <div class="control-label">
+              <div class="control-block">
+                <div class="control-meta">
                   <span data-i18n="dpPercentLabel">نسبة المقدم</span>
-                  <strong id="dp-percent-display">10%</strong>
+                  <span id="dp-percent-display" class="tabular control-val">10%</span>
                 </div>
-                <div class="pill-row" id="dp-pills">
-                  <button type="button" class="pill" data-dp="5">5%</button>
-                  <button type="button" class="pill active" data-dp="10">10%</button>
-                  <button type="button" class="pill" data-dp="15">15%</button>
-                  <button type="button" class="pill" data-dp="20">20%</button>
-                  <button type="button" class="pill" data-dp="25">25%</button>
-                </div>
-              </div>
-
-              <div class="control-group">
-                <div class="control-label">
-                  <span data-i18n="yearsLabel">فترة السداد</span>
-                  <strong id="years-display">8 سنوات</strong>
-                </div>
-                <div class="pill-row" id="years-pills">
-                  <button type="button" class="pill" data-years="6">6</button>
-                  <button type="button" class="pill" data-years="7">7</button>
-                  <button type="button" class="pill active" data-years="8">8</button>
-                  <button type="button" class="pill" data-years="9">9</button>
-                  <button type="button" class="pill" data-years="10">10</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="calc-results">
-              <div class="result-box">
-                <span data-i18n="dpAmountLabel">قيمة المقدم المطلوب</span>
-                <strong id="dp-amount" class="result-highlight"></strong>
-              </div>
-              <div class="result-row">
-                <div class="result-mini">
-                  <span data-i18n="monthlyLabel">القسط الشهري التقريبي</span>
-                  <strong id="monthly-amount"></strong>
-                </div>
-                <div class="result-mini">
-                  <span data-i18n="quarterlyLabel">القسط الربع سنوي</span>
-                  <strong id="quarterly-amount"></strong>
+                <div class="seg-group" id="dp-pills" role="group" aria-label="Down payment percentage">
+                  <button type="button" class="seg" data-dp="5">5%</button>
+                  <button type="button" class="seg active" data-dp="10">10%</button>
+                  <button type="button" class="seg" data-dp="15">15%</button>
+                  <button type="button" class="seg" data-dp="20">20%</button>
+                  <button type="button" class="seg" data-dp="25">25%</button>
                 </div>
               </div>
 
-              <div class="lead-form">
-                <input id="client-name" type="text" placeholder="اسمك (اختياري)" />
-                <button id="send-wa-quote" type="button" class="btn-wa-full">
-                  <span data-i18n="sendQuoteBtn">احجز معاينة / ابعت الخطة على واتساب</span>
-                </button>
+              <div class="control-block">
+                <div class="control-meta">
+                  <span data-i18n="yearsLabel">مدة التقسيط</span>
+                  <span id="years-display" class="tabular control-val">8 سنوات</span>
+                </div>
+                <div class="seg-group" id="years-pills" role="group" aria-label="Installment years">
+                  <button type="button" class="seg" data-years="6">6</button>
+                  <button type="button" class="seg" data-years="7">7</button>
+                  <button type="button" class="seg active" data-years="8">8</button>
+                  <button type="button" class="seg" data-years="9">9</button>
+                  <button type="button" class="seg" data-years="10">10</button>
+                </div>
               </div>
             </div>
           </div>
+
+          <aside class="quote-sheet">
+            <div class="sheet-top">
+              <span class="sheet-label" data-i18n="selectedUnitLabel">الوحدة المختارة</span>
+              <strong id="selected-unit-label" class="sheet-unit"></strong>
+            </div>
+
+            <div class="sheet-main">
+              <span class="sheet-label" data-i18n="dpAmountLabel">المقدم عند التعاقد</span>
+              <strong id="dp-amount" class="sheet-figure tabular"></strong>
+            </div>
+
+            <div class="split-bar-wrap" aria-hidden="true">
+              <div class="split-bar">
+                <div id="bar-dp" class="bar-dp"></div>
+                <div id="bar-rest" class="bar-rest"></div>
+              </div>
+              <div class="split-legend">
+                <span data-i18n="legendDp">مقدم</span>
+                <span id="rest-amount" class="tabular"></span>
+              </div>
+            </div>
+
+            <div class="sheet-rows">
+              <div class="sheet-row">
+                <span data-i18n="monthlyLabel">القسط الشهري التقديري</span>
+                <strong id="monthly-amount" class="tabular"></strong>
+              </div>
+              <div class="sheet-row">
+                <span data-i18n="quarterlyLabel">القسط الربع سنوي</span>
+                <strong id="quarterly-amount" class="tabular"></strong>
+              </div>
+            </div>
+
+            <div class="sheet-form">
+              <input id="client-name" type="text" placeholder="الاسم بالكامل (اختياري)" />
+              <button id="send-wa-quote" type="button" class="btn-solid btn-block">
+                <span data-i18n="sendQuoteBtn">إرسال الخطة عبر واتساب وحجز معاينة</span>
+              </button>
+              <p class="sheet-disclaimer" data-i18n="disclaimer">الأرقام تقديرية بدون فوائد قبل مراجعة جدول التوافر الرسمي.</p>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section class="section" id="features">
+    <!-- Asymmetric Architectural Gallery + Numbered Highlights Ledger -->
+    <section class="section" id="overview">
       <div class="container">
-        <div class="section-head">
-          <h2 data-i18n="featuresTitle">مميزات المشروع</h2>
+        <div class="editorial-spread">
+          <div class="spread-images">
+            <figure class="img-large">
+              <img src="assets/interior.jpg" alt="Contemporary living room with warm wood and natural light" loading="lazy" />
+            </figure>
+            <figure class="img-offset">
+              <img src="assets/facade.jpg" alt="Architectural villa exterior at dusk surrounded by trees" loading="lazy" />
+            </figure>
+          </div>
+
+          <div class="spread-copy">
+            <span class="section-kicker" data-i18n="featuresKicker">المواصفات والخدمات</span>
+            <h2 class="section-title" data-i18n="featuresTitle">تفاصيل الحياة داخل المشروع</h2>
+            <ol id="features-list" class="feature-index"></ol>
+          </div>
         </div>
-        <div id="features-grid" class="features-grid"></div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p id="footer-agency"></p>
-      <p id="preview-note" class="preview-note"></p>
+      <div class="footer-brand">
+        <strong id="footer-agency"></strong>
+        <span id="footer-location"></span>
+      </div>
+      <div class="footer-contact">
+        <a id="footer-phone" href="#" class="tabular" dir="ltr"></a>
+      </div>
+    </div>
+    <div id="preview-bar" class="preview-bar">
+      <div class="container">
+        <span id="preview-note"></span>
+      </div>
     </div>
   </footer>
 

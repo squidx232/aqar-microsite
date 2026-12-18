@@ -14,61 +14,95 @@
 
   const i18n = {
     ar: {
-      startPriceLabel: "أسعار تبدأ من",
-      downPaymentLabel: "المقدم",
-      installmentsLabel: "تقسيط حتى",
-      deliveryLabel: "الاستلام",
-      calcCta: "احسب قسطك الآن",
-      brochureCta: "اطلب البروشور والأسعار",
-      unitsTitle: "الوحدات المتاحة",
-      unitsSub: "اختر نوع الوحدة لحساب المقدم والقسط الشهري فوراً",
-      calcTitle: "حاسبة المقدم والأقساط",
-      calcSub: "عدّل السعر ونسبة المقدم وعدد السنوات، وابعت التفاصيل مباشرة",
-      unitPriceLabel: "سعر الوحدة (ج.م)",
-      dpPercentLabel: "نسبة المقدم",
-      yearsLabel: "فترة السداد",
-      dpAmountLabel: "قيمة المقدم المطلوب",
-      monthlyLabel: "القسط الشهري التقريبي",
-      quarterlyLabel: "القسط الربع سنوي",
-      sendQuoteBtn: "احجز معاينة / ابعت الخطة على واتساب",
-      featuresTitle: "مميزات المشروع",
-      topWa: "واتساب مباشر",
+      navUnits: "الوحدات",
+      navCalc: "خطة السداد",
+      navOverview: "المشروع",
+      topWa: "تواصل مباشر",
       toggle: "EN",
-      namePlaceholder: "اسمك (اختياري)",
+      startPriceLabel: "تبدأ من",
+      downPaymentLabel: "المقدم",
+      installmentsLabel: "السداد",
+      deliveryLabel: "الاستلام",
+      calcCta: "احسب خطة السداد",
+      brochureCta: "اطلب ملف الأسعار الكامل",
+      heroCaption: "تصميمات معمارية معاصرة وإطلالات مفتوحة",
+      unitsKicker: "دليل الوحدات والأسعار",
+      unitsTitle: "الوحدات المتاحة",
+      unitsSub: "اختر أي نوع وحدة لتحميل سعرها مباشرة داخل حاسبة الأقساط بالأسفل.",
+      selectAction: "حساب القسط",
+      selectedAction: "محددة",
+      calcKicker: "التخطيط المالي",
+      calcTitle: "حاسبة المقدم والأقساط",
+      calcSub: "حدد الميزانية المناسبة وفترة السداد، ثم أرسل الخطة مباشرة لحجز موعد معاينة أو استلام التوافر الفعلي.",
+      unitPriceLabel: "قيمة الوحدة",
+      dpPercentLabel: "نسبة المقدم",
+      yearsLabel: "مدة التقسيط",
+      selectedUnitLabel: "الوحدة المختارة",
+      dpAmountLabel: "المقدم عند التعاقد",
+      legendDp: "نسبة المقدم",
+      remainingPrefix: "المتبقي:",
+      monthlyLabel: "القسط الشهري التقديري",
+      quarterlyLabel: "القسط الربع سنوي",
+      sendQuoteBtn: "إرسال الخطة عبر واتساب وحجز معاينة",
+      disclaimer: "الأرقام تقديرية بدون فوائد قبل مراجعة جدول التوافر الرسمي.",
+      namePlaceholder: "الاسم بالكامل (اختياري)",
+      featuresKicker: "المواصفات والخدمات",
+      featuresTitle: "تفاصيل الحياة داخل المشروع",
       yearsUnit: "سنوات",
       egp: "ج.م",
-      previewNote: "معاينة تفاعلية جاهزة — مصممة خصيصاً لاستقبال عملاء جادين عبر واتساب"
+      previewNote: "نسخة معاينة خاصة — جاهزة للتخصيص المباشر لأي مشروع حالي"
     },
     en: {
-      startPriceLabel: "Starting From",
-      downPaymentLabel: "Down Payment",
-      installmentsLabel: "Installments Up To",
-      deliveryLabel: "Delivery",
-      calcCta: "Calculate Installments",
-      brochureCta: "Request Brochure & Prices",
-      unitsTitle: "Available Units",
-      unitsSub: "Select a unit type to calculate your down payment and monthly plan",
-      calcTitle: "Payment Plan Calculator",
-      calcSub: "Adjust price, down payment, and years, then send directly on WhatsApp",
-      unitPriceLabel: "Unit Price (EGP)",
-      dpPercentLabel: "Down Payment",
-      yearsLabel: "Installment Period",
-      dpAmountLabel: "Required Down Payment",
-      monthlyLabel: "Est. Monthly Installment",
-      quarterlyLabel: "Quarterly Installment",
-      sendQuoteBtn: "Book Viewing / Send Plan on WhatsApp",
-      featuresTitle: "Project Highlights",
-      topWa: "WhatsApp Direct",
+      navUnits: "Residences",
+      navCalc: "Payment Plan",
+      navOverview: "Overview",
+      topWa: "Direct WhatsApp",
       toggle: "عربي",
-      namePlaceholder: "Your Name (optional)",
+      startPriceLabel: "From",
+      downPaymentLabel: "Down",
+      installmentsLabel: "Terms",
+      deliveryLabel: "Handover",
+      calcCta: "Calculate Plan",
+      brochureCta: "Request full price sheet",
+      heroCaption: "Contemporary architecture with open courtyard views",
+      unitsKicker: "Schedule of Residences",
+      unitsTitle: "Available Units",
+      unitsSub: "Select any residence below to load its price directly into the payment schedule.",
+      selectAction: "Calculate",
+      selectedAction: "Selected",
+      calcKicker: "Financial Schedule",
+      calcTitle: "Payment Plan Calculator",
+      calcSub: "Adjust your down payment and term, then send the exact summary directly on WhatsApp to check live availability.",
+      unitPriceLabel: "Residence Price",
+      dpPercentLabel: "Down Payment",
+      yearsLabel: "Term Length",
+      selectedUnitLabel: "Selected Type",
+      dpAmountLabel: "Due at Contract",
+      legendDp: "Down payment",
+      remainingPrefix: "Balance:",
+      monthlyLabel: "Est. Monthly",
+      quarterlyLabel: "Quarterly",
+      sendQuoteBtn: "Send Plan on WhatsApp & Book Viewing",
+      disclaimer: "Estimates assume zero-interest equal installments prior to official availability confirmation.",
+      namePlaceholder: "Full name (optional)",
+      featuresKicker: "Specifications",
+      featuresTitle: "Inside the Community",
       yearsUnit: "Years",
       egp: "EGP",
-      previewNote: "Interactive Lead-Qualification Micro-Site Preview"
+      previewNote: "Private preview edition — ready to tailor for any active project"
     }
   };
 
   function fmt(num) {
     return Math.round(num).toLocaleString("en-US") + " " + i18n[lang].egp;
+  }
+
+  function formatPhone(raw) {
+    const d = (raw || "").replace(/[^0-9]/g, "");
+    if (d.startsWith("20") && d.length === 12) {
+      return `+20 ${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8)}`;
+    }
+    return `+${d}`;
   }
 
   function waUrl(text) {
@@ -81,7 +115,7 @@
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 
-    document.getElementById("page-title").textContent = `${data.compound[lang]} | ${data.agency[lang]}`;
+    document.getElementById("page-title").textContent = `${data.compound[lang]} — ${data.agency[lang]}`;
     document.getElementById("agency-name").textContent = data.agency[lang];
     document.getElementById("compound-location").textContent = data.location[lang];
     document.getElementById("compound-name").textContent = data.compound[lang];
@@ -95,8 +129,24 @@
     document.getElementById("lang-toggle").textContent = t.toggle;
     document.getElementById("top-wa-btn").textContent = t.topWa;
     document.getElementById("client-name").placeholder = t.namePlaceholder;
-    document.getElementById("footer-agency").textContent = `${data.agency[lang]} — ${data.location[lang]}`;
-    document.getElementById("preview-note").textContent = params.get("live") === "1" ? "" : t.previewNote;
+    document.getElementById("footer-agency").textContent = data.agency[lang];
+    document.getElementById("footer-location").textContent = data.location[lang];
+
+    const phoneEl = document.getElementById("footer-phone");
+    phoneEl.textContent = formatPhone(data.whatsapp);
+    phoneEl.href = waUrl(
+      lang === "ar"
+        ? `مساء الخير، مهتم بمشروع ${data.compound.ar}.`
+        : `Hello, I'm interested in ${data.compound.en}.`
+    );
+
+    const previewBar = document.getElementById("preview-bar");
+    if (params.get("live") === "1") {
+      previewBar.style.display = "none";
+    } else {
+      previewBar.style.display = "block";
+      document.getElementById("preview-note").textContent = t.previewNote;
+    }
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -105,24 +155,29 @@
 
     const directMsg =
       lang === "ar"
-        ? `مساء الخير، مهتم بمشروع ${data.compound.ar} ومحتاج تفاصيل الأسعار والبروشور.`
-        : `Hello, I'm interested in ${data.compound.en} and would like the latest prices and brochure.`;
+        ? `مساء الخير، مهتم بمشروع ${data.compound.ar} ومحتاج ملف الأسعار والتوافر الحالي.`
+        : `Hello, I'm interested in ${data.compound.en} and would like the current price sheet and availability.`;
     document.getElementById("top-wa-btn").href = waUrl(directMsg);
     document.getElementById("hero-wa-btn").href = waUrl(directMsg);
   }
 
   function renderUnits() {
-    const grid = document.getElementById("units-grid");
-    grid.innerHTML = "";
+    const t = i18n[lang];
+    const list = document.getElementById("units-list");
+    list.innerHTML = "";
     data.units.forEach((unit, idx) => {
-      const card = document.createElement("div");
-      card.className = "unit-card" + (unit === selectedUnit ? " active" : "");
-      card.innerHTML = `
-        <div class="unit-type">${unit.type[lang]}</div>
-        <div class="unit-area">${unit.area[lang]}</div>
-        <div class="unit-price">${fmt(unit.price)}</div>
+      const isActive = unit === selectedUnit;
+      const row = document.createElement("div");
+      row.className = "ledger-row" + (isActive ? " active" : "");
+      row.setAttribute("role", "listitem");
+      row.innerHTML = `
+        <span class="ledger-index">${String(idx + 1).padStart(2, "0")}</span>
+        <span class="ledger-name">${unit.type[lang]}</span>
+        <span class="ledger-area tabular">${unit.area[lang]}</span>
+        <span class="ledger-price tabular">${fmt(unit.price)}</span>
+        <span class="ledger-action">${isActive ? t.selectedAction : t.selectAction}</span>
       `;
-      card.addEventListener("click", () => {
+      row.addEventListener("click", () => {
         selectedUnit = unit;
         currentPrice = unit.price;
         const slider = document.getElementById("price-range");
@@ -131,18 +186,20 @@
         updateCalc();
         document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
       });
-      grid.appendChild(card);
+      list.appendChild(row);
     });
   }
 
   function renderFeatures() {
-    const grid = document.getElementById("features-grid");
-    grid.innerHTML = "";
-    data.features[lang].forEach((feat) => {
-      const div = document.createElement("div");
-      div.className = "feature-item";
-      div.textContent = feat;
-      grid.appendChild(div);
+    const list = document.getElementById("features-list");
+    list.innerHTML = "";
+    data.features[lang].forEach((feat, idx) => {
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span class="feat-num">${String(idx + 1).padStart(2, "0")}</span>
+        <span>${feat}</span>
+      `;
+      list.appendChild(li);
     });
   }
 
@@ -150,24 +207,27 @@
     const t = i18n[lang];
     const dpAmount = currentPrice * (currentDpPercent / 100);
     const remaining = currentPrice - dpAmount;
-    const months = currentYears * 12;
-    const quarters = currentYears * 4;
-    const monthly = remaining / months;
-    const quarterly = remaining / quarters;
+    const monthly = remaining / (currentYears * 12);
+    const quarterly = remaining / (currentYears * 4);
 
+    document.getElementById("selected-unit-label").textContent = selectedUnit.type[lang];
     document.getElementById("price-display").textContent = fmt(currentPrice);
     document.getElementById("dp-percent-display").textContent = `${currentDpPercent}%`;
     document.getElementById("years-display").textContent = `${currentYears} ${t.yearsUnit}`;
     document.getElementById("dp-amount").textContent = fmt(dpAmount);
+    document.getElementById("rest-amount").textContent = `${t.remainingPrefix} ${fmt(remaining)}`;
     document.getElementById("monthly-amount").textContent = fmt(monthly);
     document.getElementById("quarterly-amount").textContent = fmt(quarterly);
+
+    document.getElementById("bar-dp").style.width = `${currentDpPercent}%`;
+    document.getElementById("bar-rest").style.width = `${100 - currentDpPercent}%`;
   }
 
   function setupEvents() {
     const slider = document.getElementById("price-range");
     const minP = Math.min(...data.units.map((u) => u.price));
-    const maxP = Math.max(...data.units.map((u) => u.price)) * 1.5;
-    slider.min = Math.max(1500000, Math.floor(minP * 0.8));
+    const maxP = Math.max(...data.units.map((u) => u.price)) * 1.4;
+    slider.min = Math.max(1500000, Math.floor(minP * 0.85));
     slider.max = Math.ceil(maxP);
     slider.value = currentPrice;
 
@@ -176,18 +236,20 @@
       updateCalc();
     });
 
-    document.querySelectorAll("#dp-pills .pill").forEach((btn) => {
+    document.querySelectorAll("#dp-pills .seg").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.dp) === currentDpPercent);
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#dp-pills .pill").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#dp-pills .seg").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         currentDpPercent = Number(btn.dataset.dp);
         updateCalc();
       });
     });
 
-    document.querySelectorAll("#years-pills .pill").forEach((btn) => {
+    document.querySelectorAll("#years-pills .seg").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.years) === currentYears);
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#years-pills .pill").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll("#years-pills .seg").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         currentYears = Number(btn.dataset.years);
         updateCalc();
@@ -210,8 +272,8 @@
 
       const msg =
         lang === "ar"
-          ? `أهلاً ${data.agency.ar}،${name ? ` أنا ${name}.` : ""}\nمهتم بـ *${data.compound.ar}* (${selectedUnit.type.ar}).\n• الميزانية المختارة: ${priceStr} ج.م\n• المقدم (${currentDpPercent}%): ${dpAmount} ج.م\n• فترة السداد: ${currentYears} سنوات (قسط شهري ~${monthly} ج.م)\nممكن تفاصيل الوحدات المتاحة والمعاينة؟`
-          : `Hi ${data.agency.en},${name ? ` I'm ${name}.` : ""}\nI'm interested in *${data.compound.en}* (${selectedUnit.type.en}).\n• Selected Budget: ${priceStr} EGP\n• Down Payment (${currentDpPercent}%): ${dpAmount} EGP\n• Plan: ${currentYears} Years (~${monthly} EGP/month)\nPlease share available units and viewing times.`;
+          ? `أهلاً ${data.agency.ar}،${name ? ` أنا ${name}.` : ""}\nمهتم بـ ${data.compound.ar} (${selectedUnit.type.ar}).\n• قيمة الوحدة: ${priceStr} ج.م\n• المقدم (${currentDpPercent}%): ${dpAmount} ج.م\n• السداد: ${currentYears} سنوات (~${monthly} ج.م شهرياً)\nممكن تفاصيل التوافر الحالي وموعد معاينة؟`
+          : `Hi ${data.agency.en},${name ? ` I'm ${name}.` : ""}\nInterested in ${data.compound.en} (${selectedUnit.type.en}).\n• Price: ${priceStr} EGP\n• Down payment (${currentDpPercent}%): ${dpAmount} EGP\n• Term: ${currentYears} years (~${monthly} EGP/month)\nPlease share current availability and viewing times.`;
 
       window.open(waUrl(msg), "_blank", "noopener");
     });
