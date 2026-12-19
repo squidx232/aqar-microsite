@@ -1,6 +1,7 @@
-# Keep private outreach playbook, launcher, and internal lead tracker local
+# Keep private outreach playbook, launcher, brand assets, and internal lead tracker local
 leads.csv
 OUTREACH_PLAYBOOK.md
 sender.html
+brand/
 .DS_Store
 Thumbs.db
