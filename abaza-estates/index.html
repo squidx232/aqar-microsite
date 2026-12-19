@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Abaza Estates | مختارات القاهرة الجديدة والساحل الشمالي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/brand-engine.css?v=20261219-1" />
+  <style>
+    :root {
+      --brand: #0e0e0e;
+      --brand-dark: #070707;
+      --accent: #b8a382;
+      --accent-dark: #8f7b5b;
+      --canvas: #ffffff;
+      --paper: #f7f6f4;
+      --ink: #121212;
+      --rule: #e6e4e0;
+      --btn-ink: #0e0e0e;
+    }
+  </style>
+</head>
+<body>
+  <header class="br-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo-link" aria-label="Abaza Estates">
+        <img src="../assets/abaza-estates/logo-white.png" alt="Abaza Estates" class="logo-img logo-for-dark" />
+        <img src="../assets/abaza-estates/logo-dark.png" alt="Abaza Estates" class="logo-img logo-for-light" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#portfolio" data-i18n="navPortfolio">المشاريع والوحدات</a>
+        <a href="#calculator" data-i18n="navCalc">حاسبة الأقساط</a>
+        <a href="#office" data-i18n="navOffice">تواصل معانا</a>
+      </nav>
+      <div class="header-actions">
+        <button id="currency-btn" class="hdr-btn" type="button">EGP</button>
+        <button id="lang-btn" class="hdr-btn" type="button">EN</button>
+        <a href="#office" class="hdr-cta" data-i18n="navBook">احجز استشارة</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img src="../assets/abaza-estates/prop2.jpg" alt="Abaza Estates New Cairo villas" class="hero-img" fetchpriority="high" />
+      <div class="hero-veil"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="rule"></span><span id="hero-eyebrow"></span></div>
+          <h1 id="hero-title"></h1>
+          <p class="hero-lead" id="hero-lead"></p>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn-accent" data-i18n="heroExplore">تصفح المختارات</a>
+            <a id="hero-wa" href="#" target="_blank" rel="noopener" class="btn-outline-light" data-i18n="heroWa">واتساب مباشر</a>
+          </div>
+        </div>
+        <dl class="hero-ledger" id="hero-ledger"></dl>
+      </div>
+    </section>
+
+    <section class="section section-canvas" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker" id="col-kicker"></span>
+            <h2 id="col-title"></h2>
+          </div>
+          <div class="filter-bar" id="filter-bar"></div>
+        </div>
+        <div class="grid" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="calculator">
+      <div class="container calc-grid">
+        <div class="calc-copy">
+          <span class="kicker" data-i18n="calcKicker"></span>
+          <h2 data-i18n="calcTitle"></h2>
+          <p data-i18n="calcSub"></p>
+          <div class="calc-controls">
+            <div class="ctrl">
+              <div class="ctrl-row"><label for="budget-range" data-i18n="calcBudgetLabel"></label><output id="budget-out" class="ctrl-val num"></output></div>
+              <input id="budget-range" type="range" min="5000000" max="60000000" step="500000" value="15000000" />
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-row"><label for="dp-range" data-i18n="calcDpLabel"></label><output id="dp-out" class="ctrl-val num"></output></div>
+              <input id="dp-range" type="range" min="5" max="40" step="5" value="5" />
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-row"><span data-i18n="calcYearsLabel"></span><span id="years-out" class="ctrl-val num"></span></div>
+              <div class="seg-bar" id="years-bar">
+                <button type="button" data-y="5">5</button>
+                <button type="button" data-y="6">6</button>
+                <button type="button" data-y="7">7</button>
+                <button type="button" class="active" data-y="8">8</button>
+                <button type="button" data-y="10">10</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="calc-panel">
+          <div class="panel-top"><span>Abaza Estates</span><span id="panel-budget" class="num"></span></div>
+          <span class="panel-label" data-i18n="panelDpLabel"></span>
+          <strong class="panel-figure num" id="panel-dp"></strong>
+          <div class="panel-bar"><div id="panel-bar-fill"></div></div>
+          <div class="panel-rows">
+            <div class="panel-row"><span data-i18n="panelMonthly"></span><strong class="num" id="panel-monthly"></strong></div>
+            <div class="panel-row"><span data-i18n="panelQuarterly"></span><strong class="num" id="panel-quarterly"></strong></div>
+          </div>
+          <button type="button" id="calc-send" class="btn-accent btn-block" data-i18n="panelCta"></button>
+          <p class="panel-note" data-i18n="panelNote"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-brand" id="office">
+      <div class="container office-grid">
+        <div>
+          <span class="kicker" data-i18n="offKicker"></span>
+          <h2 data-i18n="offTitle"></h2>
+          <p class="off-lead" id="off-lead"></p>
+          <dl class="office-details">
+            <div><dt data-i18n="addrLabel"></dt><dd id="addr-val"></dd></div>
+            <div><dt data-i18n="phoneLabel"></dt><dd><a href="tel:+201033225133" class="num" dir="ltr">+20 103 322 5133</a></dd></div>
+            <div><dt data-i18n="emailLabel"></dt><dd><a href="mailto:info@abazaestates.com" dir="ltr">info@abazaestates.com</a></dd></div>
+          </dl>
+          <div class="socials">
+            <a href="https://abazaestates.com/" target="_blank" rel="noopener">abazaestates.com</a>
+          </div>
+        </div>
+        <form id="callback-form" class="office-form">
+          <div class="form-row">
+            <input id="cb-name" type="text" required />
+            <input id="cb-phone" type="tel" dir="ltr" required />
+          </div>
+          <select id="cb-item"></select>
+          <textarea id="cb-note" rows="3"></textarea>
+          <button type="submit" class="btn-accent btn-block" data-i18n="offSubmit"></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="br-footer">
+    <div class="container footer-inner">
+      <img src="../assets/abaza-estates/logo-white.png" alt="Abaza Estates" class="footer-logo" />
+      <p class="footer-meta" id="footer-copy"></p>
+      <p class="footer-preview" id="preview-note"></p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="item-drawer" role="dialog" aria-modal="true" hidden>
+    <button type="button" class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+    <div class="drawer-media"><img id="drawer-img" src="" alt="" /></div>
+    <div class="drawer-body">
+      <span class="kicker" id="drawer-tag"></span>
+      <h3 id="drawer-title"></h3>
+      <p class="drawer-loc" id="drawer-loc"></p>
+      <div class="drawer-meta" id="drawer-meta"></div>
+      <p class="drawer-desc" id="drawer-desc"></p>
+      <div class="drawer-actions">
+        <a id="drawer-wa" href="#" target="_blank" rel="noopener" class="btn-accent btn-block" data-i18n="drawerWa"></a>
+        <button type="button" id="drawer-calc" class="btn-outline-dark btn-block" data-i18n="drawerCalc"></button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    window.SITE_CONFIG = {
+      domain: "abazaestates.com",
+      brand: { ar: "أباظة إستيتس", en: "Abaza Estates" },
+      whatsapp: "201033225133",
+      defaultBudget: 15000000,
+      defaultDp: 5,
+      defaultYears: 8,
+      eyebrow: {
+        ar: "التسعين الشمالي · القاهرة الجديدة · الساحل الشمالي",
+        en: "North 90th · New Cairo · North Coast"
+      },
+      taglineTitle: {
+        ar: "مخزون فعلي في أرقى كمبوندات مصر",
+        en: "Curated Live Inventory Across Egypt's Iconic Compounds"
+      },
+      taglineLead: {
+        ar: "اختار بين وحدات متاحة فعلياً في ZED East وبالم هيلز التجمع وDistrict 5 وسوديك إيست وسيلفر ساندس وسولت، وتواصل مباشرة مع مستشارك.",
+        en: "Explore active units across ZED East, Palm Hills New Cairo, District 5, SODIC East, Silversands & Salt."
+      },
+      stats: [
+        { label: { ar: "المقر", en: "Headquarters" }, val: { ar: "التسعين الشمالي — التجمع", en: "North 90th, New Cairo" }, num: false },
+        { label: { ar: "مشاريع القاهرة الجديدة", en: "New Cairo Projects" }, val: { ar: "4 كمبوندات نشطة", en: "4 Active Projects" }, num: true },
+        { label: { ar: "مشاريع الساحل الشمالي", en: "North Coast" }, val: { ar: "5 وجهات ساحلية", en: "5 Destinations" }, num: true },
+        { label: { ar: "خط مباشر", en: "Direct Line" }, val: { ar: "+20 103 322 5133", en: "+20 103 322 5133" }, num: true }
+      ],
+      portfolioKicker: { ar: "مخزون الموقع الرسمي", en: "Active Portfolio" },
+      portfolioTitle: { ar: "أبرز الكمبوندات والوحدات المتاحة", en: "Featured Compounds & Live Units" },
+      officeLead: {
+        ar: "ابعت بياناتك والمشروع اللي مهتم بيه، وهنبعتلك قائمة الوحدات المتاحة فعلياً بآخر الأسعار على واتساب.",
+        en: "Share your contact info and preferred compound to receive live matching units directly on WhatsApp."
+      },
+      address: {
+        ar: "شارع التسعين الشمالي — القاهرة الجديدة، مصر",
+        en: "North 90th, New Cairo, Egypt"
+      },
+      filters: [
+        { key: "nc", label: { ar: "القاهرة الجديدة", en: "New Cairo" } },
+        { key: "coast", label: { ar: "الساحل الشمالي", en: "North Coast" } }
+      ],
+      items: [
+        {
+          category: "nc",
+          img: "../assets/abaza-estates/prop4.jpg",
+          tag: { ar: "القاهرة الجديدة", en: "New Cairo" },
+          location: { ar: "زد إيست — القاهرة الجديدة", en: "ZED East, New Cairo" },
+          title: { ar: "ZED East", en: "ZED East" },
+          meta: { ar: "35 شقة · 5 دوبلكس", en: "35 Apts · 5 Duplexes" },
+          highlights: { ar: ["35 شقة متاحة", "5 دوبلكس", "القاهرة الجديدة"], en: ["35 Apartments", "5 Duplexes", "New Cairo"] },
+          desc: { ar: "مخزون حي في ZED East بالقاهرة الجديدة يضم 35 شقة و5 وحدات دوبلكس وفقاً لموقع أباظة إستيتس.", en: "Live inventory at ZED East, New Cairo featuring 35 apartments and 5 duplexes as listed on abazaestates.com." }
+        },
+        {
+          category: "nc",
+          img: "../assets/abaza-estates/prop1.jpg",
+          tag: { ar: "القاهرة الجديدة", en: "New Cairo" },
+          location: { ar: "بالم هيلز — التجمع الخامس", en: "Palm Hills New Cairo" },
+          title: { ar: "Palm Hills New Cairo", en: "Palm Hills New Cairo" },
+          meta: { ar: "13 شقة · 12 فيلا · 4 توين", en: "13 Apts · 12 Villas · 4 Twin" },
+          highlights: { ar: ["13 شقة", "12 فيلا", "4 توين هاوس"], en: ["13 Apartments", "12 Villas", "4 Twinhouses"] },
+          desc: { ar: "خيارات سكنية متنوعة في بالم هيلز القاهرة الجديدة بين شقق وفيلات مستقلة وتوين هاوس.", en: "Active listings across apartments, standalone villas, and twin houses at Palm Hills New Cairo." }
+        },
+        {
+          category: "nc",
+          img: "../assets/abaza-estates/prop3.jpeg",
+          tag: { ar: "القاهرة الجديدة", en: "New Cairo" },
+          location: { ar: "ديستريكت 5 — التجمع", en: "District 5, New Cairo" },
+          title: { ar: "District 5", en: "District 5" },
+          meta: { ar: "4 شقق · 1 بنتهاوس", en: "4 Apts · 1 Penthouse" },
+          highlights: { ar: ["4 شقق", "1 بنتهاوس", "القاهرة الجديدة"], en: ["4 Apartments", "1 Penthouse", "New Cairo"] },
+          desc: { ar: "وحدات سكنية متاحة في ديستريكت 5 بالقاهرة الجديدة تشمل شقق وبنتهاوس.", en: "Featured availability in District 5, New Cairo including 4 apartments and 1 penthouse." }
+        },
+        {
+          category: "nc",
+          img: "../assets/abaza-estates/prop2.jpg",
+          tag: { ar: "5% مقدم", en: "5% Down" },
+          location: { ar: "سوديك إيست — القاهرة الجديدة", en: "SODIC East, New Cairo" },
+          title: { ar: "SODIC East — OAK", en: "SODIC East — OAK" },
+          meta: { ar: "شقق OAK · مقدم 5%", en: "OAK Apts · 5% Down" },
+          highlights: { ar: ["شقق OAK", "مقدم 5%", "القاهرة الجديدة"], en: ["OAK Apartments", "5% Down Payment", "New Cairo"] },
+          desc: { ar: "وحدات OAK في سوديك إيست القاهرة الجديدة بمقدم 5% وفقاً لبيانات الموقع الرسمي.", en: "OAK apartments at SODIC East, New Cairo featuring a 5% down payment option." }
+        },
+        {
+          category: "coast",
+          img: "../assets/abaza-estates/extra-3a.jpg",
+          tag: { ar: "الساحل الشمالي", en: "North Coast" },
+          location: { ar: "سيلفر ساندس — الساحل", en: "Silversands, North Coast" },
+          title: { ar: "Silversands", en: "Silversands" },
+          meta: { ar: "3 شقق · 1 فيلا · 2 توين", en: "3 Apts · 1 Villa · 2 Twin" },
+          highlights: { ar: ["3 شقق", "1 فيلا", "2 توين هاوس"], en: ["3 Apartments", "1 Villa", "2 Twinhouses"] },
+          desc: { ar: "وحدات ساحلية مختارة في سيلفر ساندس الساحل الشمالي بين شقق وفيلات وتوين هاوس.", en: "Coastal opportunities at Silversands North Coast spanning apartments, villas, and twin houses." }
+        },
+        {
+          category: "coast",
+          img: "../assets/abaza-estates/prop6.jpg",
+          tag: { ar: "الساحل الشمالي", en: "North Coast" },
+          location: { ar: "سولت — الساحل الشمالي", en: "Salt, North Coast" },
+          title: { ar: "Salt North Coast", en: "Salt North Coast" },
+          meta: { ar: "1 فيلا · 7 شاليهات", en: "1 Villa · 7 Chalets" },
+          highlights: { ar: ["1 فيلا", "7 شاليهات", "الساحل الشمالي"], en: ["1 Villa", "7 Chalets", "North Coast"] },
+          desc: { ar: "شاليهات وفيلا متاحة في سولت الساحل الشمالي بإطلالات لاجونز ورمال بيضاء.", en: "Active Salt North Coast inventory comprising 1 villa and 7 chalets." }
+        }
+      ]
+    };
+  </script>
+  <script src="../shared/brand-engine.js?v=20261219-1"></script>
+</body>
+</html>

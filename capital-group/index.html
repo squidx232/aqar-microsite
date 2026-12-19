@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Capital Group Real Estate | استشارات عقارية في الشيخ زايد والساحل الشمالي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/brand-engine.css?v=20261219-1" />
+  <style>
+    :root {
+      --brand: #113b5e;
+      --brand-dark: #0a253d;
+      --accent: #d1c68f;
+      --accent-dark: #9c8f52;
+      --canvas: #f7f6f2;
+      --ink: #132130;
+      --btn-ink: #0a253d;
+    }
+  </style>
+</head>
+<body>
+  <header class="br-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo-link" aria-label="Capital Group">
+        <img src="../assets/capital-group/logo-white.png" alt="Capital Group" class="logo-img logo-for-dark" />
+        <img src="../assets/capital-group/logo-dark.png" alt="Capital Group" class="logo-img logo-for-light" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#portfolio" data-i18n="navPortfolio">المشاريع والوحدات</a>
+        <a href="#calculator" data-i18n="navCalc">حاسبة الأقساط</a>
+        <a href="#office" data-i18n="navOffice">تواصل معانا</a>
+      </nav>
+      <div class="header-actions">
+        <button id="currency-btn" class="hdr-btn" type="button">EGP</button>
+        <button id="lang-btn" class="hdr-btn" type="button">EN</button>
+        <a href="#office" class="hdr-cta" data-i18n="navBook">احجز استشارة</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img src="../assets/capital-group/badya.png" alt="Capital Group featured villa" class="hero-img" fetchpriority="high" />
+      <div class="hero-veil"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="rule"></span><span id="hero-eyebrow"></span></div>
+          <h1 id="hero-title"></h1>
+          <p class="hero-lead" id="hero-lead"></p>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn-accent" data-i18n="heroExplore">تصفح المختارات</a>
+            <a id="hero-wa" href="#" target="_blank" rel="noopener" class="btn-outline-light" data-i18n="heroWa">واتساب مباشر</a>
+          </div>
+        </div>
+        <dl class="hero-ledger" id="hero-ledger"></dl>
+      </div>
+    </section>
+
+    <section class="section section-canvas" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="kicker" id="col-kicker"></span>
+            <h2 id="col-title"></h2>
+          </div>
+          <div class="filter-bar" id="filter-bar"></div>
+        </div>
+        <div class="grid" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="calculator">
+      <div class="container calc-grid">
+        <div class="calc-copy">
+          <span class="kicker" data-i18n="calcKicker"></span>
+          <h2 data-i18n="calcTitle"></h2>
+          <p data-i18n="calcSub"></p>
+          <div class="calc-controls">
+            <div class="ctrl">
+              <div class="ctrl-row"><label for="budget-range" data-i18n="calcBudgetLabel"></label><output id="budget-out" class="ctrl-val num"></output></div>
+              <input id="budget-range" type="range" min="4000000" max="50000000" step="500000" value="12000000" />
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-row"><label for="dp-range" data-i18n="calcDpLabel"></label><output id="dp-out" class="ctrl-val num"></output></div>
+              <input id="dp-range" type="range" min="5" max="40" step="5" value="10" />
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-row"><span data-i18n="calcYearsLabel"></span><span id="years-out" class="ctrl-val num"></span></div>
+              <div class="seg-bar" id="years-bar">
+                <button type="button" data-y="5">5</button>
+                <button type="button" data-y="6">6</button>
+                <button type="button" data-y="7">7</button>
+                <button type="button" class="active" data-y="8">8</button>
+                <button type="button" data-y="10">10</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="calc-panel">
+          <div class="panel-top"><span>Capital Group</span><span id="panel-budget" class="num"></span></div>
+          <span class="panel-label" data-i18n="panelDpLabel"></span>
+          <strong class="panel-figure num" id="panel-dp"></strong>
+          <div class="panel-bar"><div id="panel-bar-fill"></div></div>
+          <div class="panel-rows">
+            <div class="panel-row"><span data-i18n="panelMonthly"></span><strong class="num" id="panel-monthly"></strong></div>
+            <div class="panel-row"><span data-i18n="panelQuarterly"></span><strong class="num" id="panel-quarterly"></strong></div>
+          </div>
+          <button type="button" id="calc-send" class="btn-accent btn-block" data-i18n="panelCta"></button>
+          <p class="panel-note" data-i18n="panelNote"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-brand" id="office">
+      <div class="container office-grid">
+        <div>
+          <span class="kicker" data-i18n="offKicker"></span>
+          <h2 data-i18n="offTitle"></h2>
+          <p class="off-lead" id="off-lead"></p>
+          <dl class="office-details">
+            <div><dt data-i18n="addrLabel"></dt><dd id="addr-val"></dd></div>
+            <div><dt data-i18n="phoneLabel"></dt><dd><a href="tel:+201278889718" class="num" dir="ltr">+20 127 888 9718</a></dd></div>
+            <div><dt data-i18n="emailLabel"></dt><dd><a href="mailto:info@capitalegy.com" dir="ltr">info@capitalegy.com</a></dd></div>
+          </dl>
+          <div class="socials">
+            <a href="https://www.facebook.com/TheCapitalConsultancy/" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://capitalegy.com/" target="_blank" rel="noopener">capitalegy.com</a>
+          </div>
+        </div>
+        <form id="callback-form" class="office-form">
+          <div class="form-row">
+            <input id="cb-name" type="text" required />
+            <input id="cb-phone" type="tel" dir="ltr" required />
+          </div>
+          <select id="cb-item"></select>
+          <textarea id="cb-note" rows="3"></textarea>
+          <button type="submit" class="btn-accent btn-block" data-i18n="offSubmit"></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="br-footer">
+    <div class="container footer-inner">
+      <img src="../assets/capital-group/logo-white.png" alt="Capital Group" class="footer-logo" />
+      <p class="footer-meta" id="footer-copy"></p>
+      <p class="footer-preview" id="preview-note"></p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="item-drawer" role="dialog" aria-modal="true" hidden>
+    <button type="button" class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+    <div class="drawer-media"><img id="drawer-img" src="" alt="" /></div>
+    <div class="drawer-body">
+      <span class="kicker" id="drawer-tag"></span>
+      <h3 id="drawer-title"></h3>
+      <p class="drawer-loc" id="drawer-loc"></p>
+      <div class="drawer-meta" id="drawer-meta"></div>
+      <p class="drawer-desc" id="drawer-desc"></p>
+      <div class="drawer-actions">
+        <a id="drawer-wa" href="#" target="_blank" rel="noopener" class="btn-accent btn-block" data-i18n="drawerWa"></a>
+        <button type="button" id="drawer-calc" class="btn-outline-dark btn-block" data-i18n="drawerCalc"></button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    window.SITE_CONFIG = {
+      domain: "capitalegy.com",
+      brand: { ar: "كابيتال جروب", en: "Capital Group" },
+      whatsapp: "201278889718",
+      defaultBudget: 12000000,
+      defaultDp: 10,
+      defaultYears: 8,
+      eyebrow: {
+        ar: "الشيخ زايد · 6 أكتوبر · الساحل الشمالي",
+        en: "Sheikh Zayed · 6th of October · North Coast"
+      },
+      taglineTitle: {
+        ar: "استشارات عقارية واضحة لأهم مشروعات مصر",
+        en: "Direct Real Estate Advisory Across Egypt's Key Hubs"
+      },
+      taglineLead: {
+        ar: "من مكتبنا في ذا كورت يارد مول بالشيخ زايد، بنساعدك تقارن بين أفضل المشاريع في أكتوبر الجديدة وزايد ورأس الحكمة والساحل الشمالي وتوصل لأفضل توافر مباشر.",
+        en: "From The Courtyard Mall in El Sheikh Zayed, Capital Group advises buyers across New October, Zayed, Ras El Hekma, and the North Coast."
+      },
+      stats: [
+        { label: { ar: "المقر الرئيسي", en: "Headquarters" }, val: { ar: "The Courtyard Mall", en: "The Courtyard Mall" }, num: false },
+        { label: { ar: "المناطق المغطاة", en: "Core Areas" }, val: { ar: "أكتوبر · الساحل · القاهرة", en: "October · Coast · Cairo" }, num: false },
+        { label: { ar: "خط مباشر", en: "Direct Line" }, val: { ar: "0127 888 9718", en: "0127 888 9718" }, num: true },
+        { label: { ar: "البريد الرسمي", en: "Email" }, val: { ar: "info@capitalegy.com", en: "info@capitalegy.com" }, num: true }
+      ],
+      portfolioKicker: { ar: "مختارات من الموقع الرسمي", en: "Featured Portfolio" },
+      portfolioTitle: { ar: "أبرز المشروعات والوجهات", en: "Key Projects & Destinations" },
+      officeLead: {
+        ar: "سيب اسمك ورقمك والوجهة اللي بتفكر فيها، ومستشارك في كابيتال جروب هيتواصل معاك بتفاصيل التوافر والأسعار الحالية.",
+        en: "Leave your contact details and preferred area for an updated availability sheet directly from Capital Group."
+      },
+      address: {
+        ar: "J524، ذا كورت يارد مول — الشيخ زايد",
+        en: "J524, The Courtyard Mall, El Sheikh Zayed"
+      },
+      filters: [
+        { key: "west", label: { ar: "غرب القاهرة", en: "West Cairo" } },
+        { key: "coast", label: { ar: "الساحل الشمالي", en: "North Coast" } }
+      ],
+      items: [
+        {
+          category: "west",
+          img: "../assets/capital-group/badya.png",
+          tag: { ar: "6 أكتوبر الجديدة", en: "New October" },
+          location: { ar: "طريق الواحات — 6 أكتوبر الجديدة", en: "Al Wahat Road, New 6th of October" },
+          title: { ar: "بادية — بالم هيلز", en: "Badya — Palm Hills" },
+          meta: { ar: "اسأل عن التوافر الحالي", en: "Check live availability" },
+          highlights: {
+            ar: ["شقق وفيلات وتاون هاوس", "غرب القاهرة", "تقسيط مرن"],
+            en: ["Apartments & Villas", "West Cairo", "Flexible Plans"]
+          },
+          desc: {
+            ar: "من أبرز مشروعات أكتوبر الجديدة التي تتيح خيارات سكنية متنوعة ومساحات خضراء واسعة. تواصل مع فريق كابيتال جروب للحصول على أحدث الأسعار والتوافر الفعلي.",
+            en: "One of New 6th of October's landmark communities listed on Capital Group. Contact our team for current inventory and payment plans."
+          }
+        },
+        {
+          category: "coast",
+          img: "../assets/capital-group/hero-seashore.jpg",
+          tag: { ar: "الساحل الشمالي", en: "North Coast" },
+          location: { ar: "رأس الحكمة — الساحل الشمالي", en: "Ras El Hekma, North Coast" },
+          title: { ar: "سي شور — الساحل الشمالي", en: "Seashore — North Coast" },
+          meta: { ar: "شاليهات وفيلات ساحلية", en: "Coastal chalets & villas" },
+          highlights: {
+            ar: ["إطلالات بحر ومسطحات مائية", "الساحل الشمالي", "فرص استثمارية"],
+            en: ["Sea & Lagoon Views", "North Coast", "Investment Ready"]
+          },
+          desc: {
+            ar: "وجهة ساحلية مميزة على البحر الأبيض المتوسط بحمامات سباحة ومناظر طبيعية مفتوحة، معروضة ضمن ملف الساحل الشمالي في كابيتال جروب.",
+            en: "Mediterranean coastal community featuring stepped pools and green promenades, featured in Capital Group's North Coast portfolio."
+          }
+        },
+        {
+          category: "coast",
+          img: "../assets/capital-group/ras-el-hekma.webp",
+          tag: { ar: "رأس الحكمة", en: "Ras El Hekma" },
+          location: { ar: "منطقة رأس الحكمة — الساحل", en: "Ras El Hekma Corridor" },
+          title: { ar: "وجهات استثمارية في رأس الحكمة", en: "Ras El Hekma Advisory" },
+          meta: { ar: "استشارة مقارنة مشاريع", en: "Compare live launches" },
+          highlights: {
+            ar: ["مقارنة المطورين", "سيدي عبدالرحمن والعلمين", "متابعة مباشرة"],
+            en: ["Developer Comparison", "Sidi Abdelrahman & Alamein", "Direct Follow-up"]
+          },
+          desc: {
+            ar: "دليل كابيتال جروب لأهم فرص الساحل الشمالي ورأس الحكمة والعلمين الجديدة لمساعدتك في اختيار أنسب وحدة للسكن أو الاستثمار.",
+            en: "Capital Group advisory covering key coastal opportunities across Ras El Hekma, Sidi Abdelrahman, and New Alamein."
+          }
+        }
+      ]
+    };
+  </script>
+  <script src="../shared/brand-engine.js?v=20261219-1"></script>
+</body>
+</html>
