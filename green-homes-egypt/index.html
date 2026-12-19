@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Green Homes Egypt | عقارك أولويتنا — القاهرة الجديدة والساحل والعين السخنة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/brand-engine.css?v=20261219-2" />
+  <style>
+    :root {
+      /* Extracted directly from greenhomesegy.com */
+      --brand: #005a43;
+      --brand-dark: #003a2b;
+      --accent: #d4e3db;
+      --accent-dark: #2f8270;
+      --canvas: #f4f7f5;
+      --ink: #11211c;
+      --btn-ink: #003a2b;
+    }
+    .logo-img { height: 42px; }
+    .hdr-cta { background: #005a43; color: #fff; }
+    .br-header:not(.scrolled) .hdr-cta { background: #fff; color: #005a43; }
+    .btn-accent { background: #005a43; border-color: #005a43; color: #fff; }
+    .btn-accent:hover { background: #003a2b; border-color: #003a2b; }
+    .section-brand .btn-accent, .calc-panel .btn-accent { background: #fff; border-color: #fff; color: #005a43; }
+    .calc-panel .panel-figure { color: #fff; }
+    .seg-bar button.active { background: #005a43; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="br-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo-link" aria-label="Green Homes Egypt">
+        <img src="../assets/green-homes-egypt/logo.png" alt="Green Homes Egypt" class="logo-img invert-on-dark" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#portfolio" data-i18n="navPortfolio">المشاريع والوحدات</a>
+        <a href="#calculator" data-i18n="navCalc">حاسبة الأقساط</a>
+        <a href="#office" data-i18n="navOffice">تواصل معانا</a>
+      </nav>
+      <div class="header-actions">
+        <button id="currency-btn" class="hdr-btn" type="button">EGP</button>
+        <button id="lang-btn" class="hdr-btn" type="button">EN</button>
+        <a href="#office" class="hdr-cta" data-i18n="navBook">احجز استشارة</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img src="../assets/green-homes-egypt/majda.jpg" alt="Green Homes Egypt featured villa" class="hero-img" fetchpriority="high" />
+      <div class="hero-veil"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="rule"></span><span id="hero-eyebrow"></span></div>
+          <h1 id="hero-title"></h1>
+          <p class="hero-lead" id="hero-lead"></p>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn-accent" data-i18n="heroExplore">تصفح المختارات</a>
+            <a id="hero-wa" href="#" target="_blank" rel="noopener" class="btn-outline-light" data-i18n="heroWa">واتساب مباشر</a>
+          </div>
+        </div>
+        <dl class="hero-ledger" id="hero-ledger"></dl>
+      </div>
+    </section>
+
+    <section class="section section-canvas" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="kicker" id="col-kicker"></span><h2 id="col-title"></h2></div>
+          <div class="filter-bar" id="filter-bar"></div>
+        </div>
+        <div class="grid" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="calculator">
+      <div class="container calc-grid">
+        <div class="calc-copy">
+          <span class="kicker" data-i18n="calcKicker"></span>
+          <h2 data-i18n="calcTitle"></h2>
+          <p data-i18n="calcSub"></p>
+          <div class="calc-controls">
+            <div class="ctrl">
+              <div class="ctrl-row"><label for="budget-range" data-i18n="calcBudgetLabel"></label><output id="budget-out" class="ctrl-val num"></output></div>
+              <input id="budget-range" type="range" min="3500000" max="40000000" step="500000" value="10000000" />
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-row"><label for="dp-range" data-i18n="calcDpLabel"></label><output id="dp-out" class="ctrl-val num"></output></div>
+              <input id="dp-range" type="range" min="5" max="35" step="5" value="10" />
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-row"><span data-i18n="calcYearsLabel"></span><span id="years-out" class="ctrl-val num"></span></div>
+              <div class="seg-bar" id="years-bar">
+                <button type="button" data-y="5">5</button>
+                <button type="button" data-y="6">6</button>
+                <button type="button" data-y="7">7</button>
+                <button type="button" class="active" data-y="8">8</button>
+                <button type="button" data-y="10">10</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="calc-panel">
+          <div class="panel-top"><span>Green Homes Egypt</span><span id="panel-budget" class="num"></span></div>
+          <span class="panel-label" data-i18n="panelDpLabel"></span>
+          <strong class="panel-figure num" id="panel-dp"></strong>
+          <div class="panel-bar"><div id="panel-bar-fill"></div></div>
+          <div class="panel-rows">
+            <div class="panel-row"><span data-i18n="panelMonthly"></span><strong class="num" id="panel-monthly"></strong></div>
+            <div class="panel-row"><span data-i18n="panelQuarterly"></span><strong class="num" id="panel-quarterly"></strong></div>
+          </div>
+          <button type="button" id="calc-send" class="btn-accent btn-block" data-i18n="panelCta"></button>
+          <p class="panel-note" data-i18n="panelNote"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-brand" id="office">
+      <div class="container office-grid">
+        <div>
+          <span class="kicker" data-i18n="offKicker"></span>
+          <h2 data-i18n="offTitle"></h2>
+          <p class="off-lead" id="off-lead"></p>
+          <dl class="office-details">
+            <div><dt data-i18n="addrLabel"></dt><dd id="addr-val"></dd></div>
+            <div><dt data-i18n="phoneLabel"></dt><dd><a href="tel:+201007555371" class="num" dir="ltr">+20 100 755 5371</a></dd></div>
+            <div><dt data-i18n="emailLabel"></dt><dd><a href="mailto:info@greenhomesegy.com" dir="ltr">info@greenhomesegy.com</a></dd></div>
+          </dl>
+          <div class="socials">
+            <a href="https://instagram.com/greenhomeseg" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/GreenHomeseg/" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.linkedin.com/company/green-homes/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+        <form id="callback-form" class="office-form">
+          <div class="form-row">
+            <input id="cb-name" type="text" required />
+            <input id="cb-phone" type="tel" dir="ltr" required />
+          </div>
+          <select id="cb-item"></select>
+          <textarea id="cb-note" rows="3"></textarea>
+          <button type="submit" class="btn-accent btn-block" data-i18n="offSubmit"></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="br-footer">
+    <div class="container footer-inner">
+      <img src="../assets/green-homes-egypt/logo.png" alt="Green Homes Egypt" class="footer-logo invert-on-dark" />
+      <p class="footer-meta" id="footer-copy"></p>
+      <p class="footer-preview" id="preview-note"></p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="item-drawer" role="dialog" aria-modal="true" hidden>
+    <button type="button" class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+    <div class="drawer-media"><img id="drawer-img" src="" alt="" /></div>
+    <div class="drawer-body">
+      <span class="kicker" id="drawer-tag"></span>
+      <h3 id="drawer-title"></h3>
+      <p class="drawer-loc" id="drawer-loc"></p>
+      <div class="drawer-meta" id="drawer-meta"></div>
+      <p class="drawer-desc" id="drawer-desc"></p>
+      <div class="drawer-actions">
+        <a id="drawer-wa" href="#" target="_blank" rel="noopener" class="btn-accent btn-block" data-i18n="drawerWa"></a>
+        <button type="button" id="drawer-calc" class="btn-outline-dark btn-block" data-i18n="drawerCalc"></button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    window.SITE_CONFIG = {
+      domain: "greenhomesegy.com",
+      brand: { ar: "جرين هومز مصر", en: "Green Homes Egypt" },
+      whatsapp: "201007555371",
+      defaultBudget: 10000000,
+      defaultDp: 10,
+      defaultYears: 8,
+      eyebrow: {
+        ar: "القاهرة الجديدة · العاصمة · زايد · العين السخنة",
+        en: "New Cairo · New Capital · Zayed · Ain Sokhna"
+      },
+      taglineTitle: {
+        ar: "عقارك أولويتنا — اختيارات موثوقة للسكن والاستثمار",
+        en: "Your Property, Our Priority"
+      },
+      taglineLead: {
+        ar: "جرين هومز مصر بتوصلك بأهم مشروعات القاهرة الجديدة والعين السخنة والساحل الشمالي ودبي باستشارة صريحة وخطط سداد مرنة.",
+        en: "Trusted advisory spanning New Cairo, Ain Sokhna, North Coast, New Capital, and Dubai."
+      },
+      stats: [
+        { label: { ar: "المناطق", en: "Markets" }, val: { ar: "مصر ودبي", en: "Egypt & Dubai" }, num: false },
+        { label: { ar: "العين السخنة", en: "Ain Sokhna" }, val: { ar: "ماجدة · المونت جلالة", en: "Majada · Il Monte" }, num: false },
+        { label: { ar: "خط مباشر", en: "Direct Line" }, val: { ar: "+20 100 755 5371", en: "+20 100 755 5371" }, num: true },
+        { label: { ar: "الإيميل", en: "Email" }, val: { ar: "info@greenhomesegy.com", en: "info@greenhomesegy.com" }, num: true }
+      ],
+      portfolioKicker: { ar: "مختارات من الموقع الرسمي", en: "Featured Projects" },
+      portfolioTitle: { ar: "أبرز المشروعات المعروضة", en: "Highlighted Developments" },
+      officeLead: {
+        ar: "سيب رقمك والمشروع اللي مهتم بيه، ومستشارك في جرين هومز هيرجعلك بأحدث الأسعار والتوافر الفعلي.",
+        en: "Leave your number and preferred project to receive live prices and availability from Green Homes Egypt."
+      },
+      address: {
+        ar: "القاهرة الجديدة · العاصمة الإدارية · العين السخنة · الساحل الشمالي",
+        en: "New Cairo · New Capital · Ain Sokhna · North Coast"
+      },
+      filters: [
+        { key: "sokhna", label: { ar: "العين السخنة", en: "Ain Sokhna" } },
+        { key: "cairo", label: { ar: "القاهرة الجديدة", en: "New Cairo" } }
+      ],
+      items: [
+        {
+          category: "sokhna",
+          img: "../assets/green-homes-egypt/majda.jpg",
+          tag: { ar: "العين السخنة", en: "Ain Sokhna" },
+          location: { ar: "ماجدة — العين السخنة", en: "Majada, Ain Sokhna" },
+          title: { ar: "Majada Sokhna", en: "Majada Sokhna" },
+          meta: { ar: "اسأل عن التوافر الحالي", en: "Check live availability" },
+          highlights: { ar: ["إطلالة بحر وجبل", "فيلات وشاليهات", "تقسيط مرن"], en: ["Sea & Mountain", "Villas & Chalets", "Flexible Plans"] },
+          desc: { ar: "وجهة مميزة في العين السخنة بتصميم معماري عصري وإطلالات بانورامية على البحر.", en: "Featured Ain Sokhna community showcased directly on greenhomesegy.com." }
+        },
+        {
+          category: "sokhna",
+          img: "../assets/green-homes-egypt/monte.jpg",
+          tag: { ar: "العين السخنة", en: "Ain Sokhna" },
+          location: { ar: "المونت جلالة — العين السخنة", en: "Il Monte Galala, Sokhna" },
+          title: { ar: "Il Monte Galala", en: "Il Monte Galala" },
+          meta: { ar: "شاليهات وفيلات لاجون", en: "Lagoon chalets & villas" },
+          highlights: { ar: ["بحيرات جبلية", "سكن واستثمار", "خطط سداد مرنة"], en: ["Mountain Lagoons", "Resort & Investment", "Installments"] },
+          desc: { ar: "أحد أشهر مشروعات العين السخنة معروض ضمن قائمة جرين هومز مصر.", en: "Flagship Ain Sokhna coastal destination highlighted on Green Homes Egypt." }
+        },
+        {
+          category: "cairo",
+          img: "../assets/green-homes-egypt/fifth-square.jpg",
+          tag: { ar: "التجمع الخامس", en: "Fifth Settlement" },
+          location: { ar: "فيفث سكوير — القاهرة الجديدة", en: "Fifth Square, New Cairo" },
+          title: { ar: "Fifth Square", en: "Fifth Square" },
+          meta: { ar: "حدائق ومسطحات مائية", en: "Garden-view homes" },
+          highlights: { ar: ["التجمع الخامس", "لاندسكيب ومسطحات مائية", "تسليمات ومراحل"], en: ["New Cairo", "Garden Views", "Live Options"] },
+          desc: { ar: "مشروع متكامل في قلب التجمع الخامس بإطلالات مباشرة على الحدائق والبحيرات.", en: "Featured New Cairo residential community framed around wide garden promenades." }
+        }
+      ]
+    };
+  </script>
+  <script src="../shared/brand-engine.js?v=20261219-2"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Rekaz Real Estate | مكاتب إدارية وتجارية — المعادي والقاهرة الجديدة وزايد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/brand-engine.css?v=20261219-2" />
+  <style>
+    :root {
+      --brand: #0c0f12;
+      --brand-dark: #06080a;
+      --accent: #c7cdd4;
+      --accent-dark: #4a5562;
+      --canvas: #f4f5f6;
+      --ink: #12161b;
+      --rule: #dfe3e7;
+      --btn-ink: #0c0f12;
+    }
+    .logo-img { height: 38px; }
+    .calc-panel .panel-figure { color: #ffffff; }
+    .seg-bar button.active { background: #0c0f12; color: #ffffff; }
+  </style>
+</head>
+<body>
+  <header class="br-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo-link" aria-label="Rekaz Real Estate">
+        <img src="../assets/rekaz/logo-white.png" alt="Rekaz Real Estate" class="logo-img invert-on-dark" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#portfolio" data-i18n="navPortfolio">المقرات والمكاتب</a>
+        <a href="#calculator" data-i18n="navCalc">تقدير الميزانية</a>
+        <a href="#office" data-i18n="navOffice">تواصل معانا</a>
+      </nav>
+      <div class="header-actions">
+        <button id="currency-btn" class="hdr-btn" type="button">EGP</button>
+        <button id="lang-btn" class="hdr-btn" type="button">EN</button>
+        <a href="#office" class="hdr-cta" data-i18n="navBook">احجز معاينة</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <img src="../assets/rekaz/office1.webp" alt="Rekaz commercial office building" class="hero-img" fetchpriority="high" />
+      <div class="hero-veil"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="rule"></span><span id="hero-eyebrow"></span></div>
+          <h1 id="hero-title"></h1>
+          <p class="hero-lead" id="hero-lead"></p>
+          <div class="hero-actions">
+            <a href="#portfolio" class="btn-accent" data-i18n="heroExplore">تصفح المقرات المتاحة</a>
+            <a id="hero-wa" href="#" target="_blank" rel="noopener" class="btn-outline-light" data-i18n="heroWa">واتساب مباشر</a>
+          </div>
+        </div>
+        <dl class="hero-ledger" id="hero-ledger"></dl>
+      </div>
+    </section>
+
+    <section class="section section-canvas" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="kicker" id="col-kicker"></span><h2 id="col-title"></h2></div>
+          <div class="filter-bar" id="filter-bar"></div>
+        </div>
+        <div class="grid" id="portfolio-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-paper" id="calculator">
+      <div class="container calc-grid">
+        <div class="calc-copy">
+          <span class="kicker" data-i18n="calcKicker"></span>
+          <h2 data-i18n="calcTitle"></h2>
+          <p data-i18n="calcSub"></p>
+          <div class="calc-controls">
+            <div class="ctrl">
+              <div class="ctrl-row"><label for="budget-range" data-i18n="calcBudgetLabel"></label><output id="budget-out" class="ctrl-val num"></output></div>
+              <input id="budget-range" type="range" min="3000000" max="35000000" step="500000" value="8000000" />
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-row"><label for="dp-range" data-i18n="calcDpLabel"></label><output id="dp-out" class="ctrl-val num"></output></div>
+              <input id="dp-range" type="range" min="10" max="50" step="5" value="20" />
+            </div>
+            <div class="ctrl">
+              <div class="ctrl-row"><span data-i18n="calcYearsLabel"></span><span id="years-out" class="ctrl-val num"></span></div>
+              <div class="seg-bar" id="years-bar">
+                <button type="button" data-y="3">3</button>
+                <button type="button" data-y="4">4</button>
+                <button type="button" class="active" data-y="5">5</button>
+                <button type="button" data-y="6">6</button>
+                <button type="button" data-y="8">8</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <aside class="calc-panel">
+          <div class="panel-top"><span>Rekaz Real Estate</span><span id="panel-budget" class="num"></span></div>
+          <span class="panel-label" data-i18n="panelDpLabel"></span>
+          <strong class="panel-figure num" id="panel-dp"></strong>
+          <div class="panel-bar"><div id="panel-bar-fill"></div></div>
+          <div class="panel-rows">
+            <div class="panel-row"><span data-i18n="panelMonthly"></span><strong class="num" id="panel-monthly"></strong></div>
+            <div class="panel-row"><span data-i18n="panelQuarterly"></span><strong class="num" id="panel-quarterly"></strong></div>
+          </div>
+          <button type="button" id="calc-send" class="btn-accent btn-block" data-i18n="panelCta"></button>
+          <p class="panel-note" data-i18n="panelNote"></p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-brand" id="office">
+      <div class="container office-grid">
+        <div>
+          <span class="kicker" data-i18n="offKicker"></span>
+          <h2 data-i18n="offTitle"></h2>
+          <p class="off-lead" id="off-lead"></p>
+          <dl class="office-details">
+            <div><dt data-i18n="addrLabel"></dt><dd id="addr-val"></dd></div>
+            <div><dt data-i18n="phoneLabel"></dt><dd><a href="tel:+201055070017" class="num" dir="ltr">+20 10 5507 0017</a></dd></div>
+            <div><dt data-i18n="emailLabel"></dt><dd><a href="mailto:info@rekazeg.com" dir="ltr">info@rekazeg.com</a></dd></div>
+          </dl>
+          <div class="socials">
+            <a href="https://rekazeg.com/" target="_blank" rel="noopener">rekazeg.com</a>
+          </div>
+        </div>
+        <form id="callback-form" class="office-form">
+          <div class="form-row">
+            <input id="cb-name" type="text" required />
+            <input id="cb-phone" type="tel" dir="ltr" required />
+          </div>
+          <select id="cb-item"></select>
+          <textarea id="cb-note" rows="3"></textarea>
+          <button type="submit" class="btn-accent btn-block" data-i18n="offSubmit"></button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="br-footer">
+    <div class="container footer-inner">
+      <img src="../assets/rekaz/logo-white.png" alt="Rekaz Real Estate" class="footer-logo invert-on-dark" />
+      <p class="footer-meta" id="footer-copy"></p>
+      <p class="footer-preview" id="preview-note"></p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="item-drawer" role="dialog" aria-modal="true" hidden>
+    <button type="button" class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+    <div class="drawer-media"><img id="drawer-img" src="" alt="" /></div>
+    <div class="drawer-body">
+      <span class="kicker" id="drawer-tag"></span>
+      <h3 id="drawer-title"></h3>
+      <p class="drawer-loc" id="drawer-loc"></p>
+      <div class="drawer-meta" id="drawer-meta"></div>
+      <p class="drawer-desc" id="drawer-desc"></p>
+      <div class="drawer-actions">
+        <a id="drawer-wa" href="#" target="_blank" rel="noopener" class="btn-accent btn-block" data-i18n="drawerWa"></a>
+        <button type="button" id="drawer-calc" class="btn-outline-dark btn-block" data-i18n="drawerCalc"></button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    window.SITE_CONFIG = {
+      domain: "rekazeg.com",
+      brand: { ar: "ركاز العقارية", en: "Rekaz Real Estate" },
+      whatsapp: "201055070017",
+      defaultBudget: 8000000,
+      defaultDp: 20,
+      defaultYears: 5,
+      eyebrow: {
+        ar: "المعادي · القاهرة الجديدة · الشيخ زايد · شيراتون",
+        en: "Maadi · New Cairo · Sheikh Zayed · Sheraton"
+      },
+      taglineTitle: {
+        ar: "مقر شركتك القادم في أهم مناطق الأعمال بمصر",
+        en: "Find Your Next Office in Egypt's Top Business Districts"
+      },
+      taglineLead: {
+        ar: "مكاتب إدارية وتجارية مختارة في دجلة المعادي والتجمع الخامس وأكتوبر والشيخ زايد وشيراتون — إيجار أو تمليك بخطوة واحدة على واتساب.",
+        en: "Curated administrative offices across Maadi, New Cairo, 6th October, Sheikh Zayed & Sheraton."
+      },
+      stats: [
+        { label: { ar: "المقر الرئيسي", en: "Headquarters" }, val: { ar: "206 دجلة، المعادي", en: "206 Degla, Maadi" }, num: false },
+        { label: { ar: "المناطق المغطاة", en: "Districts" }, val: { ar: "4 مناطق أعمال", en: "4 Business Hubs" }, num: true },
+        { label: { ar: "واتساب مباشر", en: "WhatsApp" }, val: { ar: "+20 10 5507 0017", en: "+20 10 5507 0017" }, num: true },
+        { label: { ar: "البريد الرسمي", en: "Email" }, val: { ar: "info@rekazeg.com", en: "info@rekazeg.com" }, num: true }
+      ],
+      portfolioKicker: { ar: "مباني ومقرات من الموقع الرسمي", en: "Featured Commercial Hubs" },
+      portfolioTitle: { ar: "أبرز المقرات الإدارية", en: "Featured Office Buildings" },
+      officeLead: {
+        ar: "ابعت المساحة المطلوبة والمنطقة، وهنبعتلك قائمة المكاتب الجاهزة للمعاينة فوراً على واتساب.",
+        en: "Send your required office size and district to receive ready-to-tour options on WhatsApp."
+      },
+      address: {
+        ar: "206 دجلة، المعادي — القاهرة، مصر",
+        en: "206 Degla, Cairo, Egypt"
+      },
+      filters: [
+        { key: "east", label: { ar: "التجمع وشيراتون", en: "New Cairo & Sheraton" } },
+        { key: "maadi", label: { ar: "المعادي", en: "Maadi" } }
+      ],
+      items: [
+        {
+          category: "east",
+          img: "../assets/rekaz/office1.webp",
+          tag: { ar: "مبنى إداري", en: "Corporate Hub" },
+          location: { ar: "القاهرة الجديدة", en: "New Cairo" },
+          title: { ar: "مقرات زجاجية — التجمع الخامس", en: "Glass Offices — New Cairo" },
+          meta: { ar: "إيجار أو تمليك", en: "Lease or Purchase" },
+          highlights: { ar: ["واجهات زجاجية حديثة", "مساحات للشركات", "معاينة سريعة"], en: ["Modern Glass Facade", "Enterprise Floors", "Fast Viewing"] },
+          desc: { ar: "مقرات إدارية وتجارية بمواصفات شركات داخل أهم محاور القاهرة الجديدة عبر ركاز.", en: "Corporate-grade glass office spaces featured on rekazeg.com." }
+        },
+        {
+          category: "east",
+          img: "../assets/rekaz/office3.jpg",
+          tag: { ar: "إداري متكامل", en: "Grade-A Office" },
+          location: { ar: "أبرز مجمعات الأعمال", en: "Top Business Park" },
+          title: { ar: "أتريوم أعمال — مساحات شركات", en: "Business Atrium Complex" },
+          meta: { ar: "جاهز للمعاينة", en: "Ready to tour" },
+          highlights: { ar: ["مدخل شركات فندقي", "أمن وباركينج", "مساحات مرنة"], en: ["Corporate Atrium", "Security & Parking", "Flexible Floorplates"] },
+          desc: { ar: "مجمع إداري متكامل بمداخل زجاجية واسعة ومساحات مناسبة لمقرات الشركات الكبرى.", en: "Full-service corporate complex featured in Rekaz's administrative listings." }
+        },
+        {
+          category: "east",
+          img: "../assets/rekaz/office4.jpg",
+          tag: { ar: "مقر مستقل", en: "Boutique Building" },
+          location: { ar: "شرق القاهرة / زايد", en: "East Cairo / Zayed" },
+          title: { ar: "مبنى إداري حديث", en: "Contemporary Admin Building" },
+          meta: { ar: "اطلب المساحات المتاحة", en: "Request available floors" },
+          highlights: { ar: ["واجهة حجر وزجاج", "مواقف سيارات", "موقع مركزي"], en: ["Stone & Glass Facade", "Parking", "Central Axis"] },
+          desc: { ar: "مبنى إداري بتشطيب واجهات عصري مناسب للشركات والمكاتب الاستشارية.", en: "Contemporary commercial facade suited for consultancies and HQs." }
+        },
+        {
+          category: "maadi",
+          img: "../assets/rekaz/office2.jpg",
+          tag: { ar: "المعادي", en: "Maadi" },
+          location: { ar: "دجلة — المعادي، القاهرة", en: "Degla, Maadi, Cairo" },
+          title: { ar: "مقرات ووحدات — المعادي", en: "Standalone HQ — Maadi" },
+          meta: { ar: "قريب من مكتب ركاز", en: "Near Rekaz HQ" },
+          highlights: { ar: ["دجلة المعادي", "مبنى قائم", "تواصل مباشر"], en: ["Degla Maadi", "Built Property", "Direct Deal"] },
+          desc: { ar: "مقر قائم في منطقة المعادي الهادية قريب من الخدمات والمحاور الرئيسية.", en: "Built commercial/residential property in Maadi showcased by Rekaz." }
+        }
+      ]
+    };
+  </script>
+  <script src="../shared/brand-engine.js?v=20261219-2"></script>
+</body>
+</html>
