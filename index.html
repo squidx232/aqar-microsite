@@ -3,297 +3,248 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title id="page-title">معاينة المشروع</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <title id="page-title">West Capital | مختارات عقارية حصرية — الشيخ زايد والقاهرة الجديدة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <!-- Alexandria (sharp Egyptian geometric sans closest to Janna LT) + Montserrat (exact Madinet Masr numbers & English) -->
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261219-1" />
+  <!-- Non-AI luxury editorial pairing: Amiri (editorial Arabic serif) + IBM Plex Sans Arabic | Cormorant Garamond + Jost (matches WC thin geometric logo) -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-wc1" />
 </head>
 <body>
 
-  <!-- Exact Madinet Masr Floating Inset Bordered Header -->
-  <header class="mm-header" id="site-header">
-    <div class="mm-header-inner">
-      <a href="#top" class="logo-wrap">
-        <span class="logo-mark" aria-hidden="true"></span>
-        <span id="agency-name" class="logo-text"></span>
+  <!-- Minimal Luxury Header with West Capital's REAL transparent logo -->
+  <header class="wc-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="logo-link" aria-label="West Capital">
+        <img src="assets/wc/wc-logo.webp" alt="West Capital — From Land to Launch" class="wc-logo" />
       </a>
 
-      <nav class="nav-links" aria-label="Main">
-        <a href="#features" data-i18n="navFeatures">مميزات المشروع</a>
-        <a href="#units" data-i18n="navUnits">أنواع الوحدات</a>
-        <a href="#payment" data-i18n="navPayment">خطط الدفع</a>
-        <a href="#location" data-i18n="navLocation">الموقع</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#collection" data-i18n="navCollection">المختارات الحصرية</a>
+        <a href="#calculator" data-i18n="navCalc">حاسبة السداد</a>
+        <a href="#office" data-i18n="navOffice">المكتب</a>
       </nav>
 
       <div class="header-actions">
-        <button id="currency-toggle" class="hdr-chip" type="button" title="تغيير العملة">ج.م</button>
-        <button id="lang-toggle" class="hdr-chip" type="button">EN</button>
-        <a id="hdr-wa-icon" class="hdr-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.42 1.3-1.95 1.37-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.66-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
-          </svg>
-        </a>
-        <a href="#callback" class="btn-mm-hdr" data-i18n="headerCta">احجز دلوقتي</a>
+        <button id="currency-btn" class="hdr-btn" type="button" aria-label="Currency">EGP</button>
+        <button id="lang-btn" class="hdr-btn" type="button">EN</button>
+        <a href="#office" class="hdr-cta" data-i18n="navBook">احجز معاينة</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Band 1: Full-Viewport Hero Banner (exact Madinet Masr project_banner) -->
-    <section class="banner project_banner">
-      <img id="hero-img" class="banner_bg" src="" alt="" fetchpriority="high" />
-      <div class="banner_scrim"></div>
+    <!-- Full-Viewport Editorial Hero using West Capital's REAL homepage hero image -->
+    <section class="hero">
+      <img src="assets/wc/wc-hero.webp" alt="West Capital luxury modern villa architecture" class="hero-img" fetchpriority="high" />
+      <div class="hero-veil"></div>
 
-      <div class="mm-container banner_head">
-        <div class="banner_content">
-          <div class="project_zone_badge">
-            <span id="compound-monogram" class="monogram"></span>
-            <div class="badge-meta">
-              <span id="compound-developer" class="badge-dev"></span>
-              <span id="compound-location" class="badge-loc"></span>
-            </div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="rule" aria-hidden="true"></span>
+            <span data-i18n="heroEyebrow">الشيخ زايد · أكتوبر · القاهرة الجديدة</span>
           </div>
 
-          <h1 id="compound-name"></h1>
-          <p id="compound-tagline"></p>
+          <h1 data-i18n="heroTitle">اختيارات عقارية حصرية، من الأرض لحد الاستلام</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            أكتر من 10 سنين خبرة في سوق غرب وشرق القاهرة. شوف الوحدات المتاحة فعلياً بأسعارها الحقيقية وكود كل وحدة، واحجز معاينة مباشرة مع مستشارك على واتساب.
+          </p>
 
-          <div class="banner_cta_set">
-            <a href="#callback" class="btn-mm-white" data-i18n="heroBuy">سجل اهتمامك</a>
-            <a href="#payment" class="btn-mm-red" data-i18n="heroCalc">احسب قسطك</a>
-            <a href="#units" class="rounded_button light-outlines" aria-label="عرض الوحدات">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M12 5v14M5 12l7 7 7-7"/>
-              </svg>
-            </a>
+          <div class="hero-actions">
+            <a href="#collection" class="btn-bronze" data-i18n="heroExplore">تصفح الوحدات المتاحة</a>
+            <a id="hero-wa" href="#" target="_blank" rel="noopener" class="btn-ghost-light" data-i18n="heroWa">تواصل على واتساب</a>
           </div>
         </div>
 
-        <!-- Exact Butterfly Bottom Unboxed Metrics Strip -->
-        <div class="hero-facts">
-          <div class="fact">
-            <span class="fact-label" data-i18n="startPriceLabel">إبتداءً من</span>
-            <strong id="stat-price" class="tabular"></strong>
+        <dl class="hero-ledger">
+          <div>
+            <dt data-i18n="statExpLabel">الخبرة بالسوق</dt>
+            <dd class="num" data-i18n="statExpVal">+10 سنين</dd>
           </div>
-          <div class="fact">
-            <span class="fact-label" data-i18n="areaLabel">المساحة بالمتر المربع</span>
-            <strong id="stat-area" class="tabular"></strong>
+          <div>
+            <dt data-i18n="statUnitsLabel">وحدات معروضة حالياً</dt>
+            <dd class="num" id="stat-count">6</dd>
           </div>
-          <div class="fact">
-            <span class="fact-label" data-i18n="paymentLabel">خطة الدفع</span>
-            <strong id="stat-plan"></strong>
+          <div>
+            <dt data-i18n="statZonesLabel">نطاق التغطية</dt>
+            <dd data-i18n="statZonesVal">زايد · التجمع الخامس</dd>
           </div>
-          <div class="fact">
-            <span class="fact-label" data-i18n="deliveryLabel">ميعاد التسليم</span>
-            <strong id="stat-delivery" class="tabular"></strong>
+          <div>
+            <dt data-i18n="statHqLabel">مقر الشركة</dt>
+            <dd data-i18n="statHqVal">Agora Mall — الشيخ زايد</dd>
           </div>
-        </div>
+        </dl>
       </div>
     </section>
 
-    <!-- Band 2: إيه اللي بيميز [الكمبوند]؟ -->
-    <section class="mm-section" id="features">
-      <div class="mm-container">
-        <div class="section-head-split">
+    <!-- Exclusive Collection (100% real WC-#### listings & photos from westcapital-eg.com) -->
+    <section class="section section-linen" id="collection">
+      <div class="container">
+        <div class="section-head">
           <div>
-            <span class="kicker" data-i18n="featuresKicker">مميزات المشروع</span>
-            <h2 id="features-title"></h2>
+            <span class="kicker" data-i18n="colKicker">ملف الوحدات المباشرة</span>
+            <h2 data-i18n="colTitle">مختارات ويست كابيتال الحصرية</h2>
           </div>
-          <p id="project-overview" class="section-sub"></p>
+
+          <div class="filter-bar" id="filter-bar" role="tablist">
+            <button type="button" class="filter-tab active" data-filter="all" data-i18n="fAll">الكل</button>
+            <button type="button" class="filter-tab" data-filter="sale" data-i18n="fSale">للبيع</button>
+            <button type="button" class="filter-tab" data-filter="rent" data-i18n="fRent">للإيجار</button>
+            <button type="button" class="filter-tab" data-filter="villa" data-i18n="fVilla">فيلات مستقلة</button>
+            <button type="button" class="filter-tab" data-filter="office" data-i18n="fOffice">مكاتب إدارية</button>
+          </div>
         </div>
 
-        <figure class="overview-media rounded">
-          <img id="feature-banner-img" src="" alt="" loading="lazy" />
-        </figure>
-
-        <!-- Exact Madinet Masr numbered cards (card_number / card_title / card_description) -->
-        <div id="highlights-grid" class="mm-cards-4"></div>
+        <div id="listings-grid" class="listings-grid"></div>
       </div>
     </section>
 
-    <!-- Band 3: أنواع الوحدات (exact zone-unit-types) -->
-    <section class="mm-section section-gray" id="units">
-      <div class="mm-container">
-        <div class="list_of_zone_header">
-          <div>
-            <span class="kicker" data-i18n="unitsKicker">الوحدات والأسعار</span>
-            <h2 data-i18n="unitsTitle">أنواع الوحدات</h2>
-          </div>
+    <!-- Minimal Obsidian Financing Concierge -->
+    <section class="section section-white" id="calculator">
+      <div class="container calc-grid">
+        <div class="calc-copy">
+          <span class="kicker" data-i18n="calcKicker">تخطيط مالي مبسط</span>
+          <h2 data-i18n="calcTitle">احسب خطة السداد لأي وحدة بيع</h2>
+          <p class="muted" data-i18n="calcSub">اختار أي وحدة بيع من المختارات، عدّل نسبة المقدم ومدة السداد، وابعت الحسبة بكود الوحدة مباشرة لفريق المبيعات.</p>
 
-          <div class="filter-tabs" id="unit-filters" role="tablist">
-            <button type="button" class="tab active" data-filter="all" data-i18n="filterAll">الكل</button>
-            <button type="button" class="tab" data-filter="apartment" data-i18n="filterApt">شقق</button>
-            <button type="button" class="tab" data-filter="duplex" data-i18n="filterDuplex">دوبلكس / بانو هاوس</button>
-            <button type="button" class="tab" data-filter="villa" data-i18n="filterVilla">تاون هاوس وفيلات</button>
-          </div>
-        </div>
-
-        <div id="units-grid" class="units-grid"></div>
-      </div>
-    </section>
-
-    <!-- Band 4: اختر خطة الدفع (exact zone_payment_plans) -->
-    <section class="mm-section" id="payment">
-      <div class="mm-container">
-        <div class="section-head-split">
-          <div>
-            <span class="kicker" data-i18n="calcKicker">خطط الدفع</span>
-            <h2 data-i18n="calcTitle">اختر خطة الدفع اللي تريحك</h2>
-          </div>
-          <p class="section-sub" data-i18n="calcSub">عدّل قيمة الوحدة ونسبة المقدم وعدد السنين عشان تشوف قسطك التقريبي قبل ما تكلمنا.</p>
-        </div>
-
-        <div class="calc-layout">
           <div class="calc-controls">
             <div class="ctrl">
-              <div class="ctrl-top">
-                <label for="price-range" data-i18n="unitPriceLabel">قيمة الوحدة</label>
-                <strong id="price-display" class="tabular crimson"></strong>
-              </div>
-              <input id="price-range" type="range" min="3000000" max="45000000" step="250000" value="10000000" />
+              <label for="calc-unit" data-i18n="calcUnitLabel">الوحدة المختارة</label>
+              <select id="calc-unit" class="clean-select"></select>
             </div>
 
             <div class="ctrl">
-              <div class="ctrl-top">
-                <span data-i18n="dpPercentLabel">الدفعة الأولى (المقدم)</span>
-                <strong id="dp-percent-display" class="tabular">10%</strong>
+              <div class="ctrl-row">
+                <label for="dp-range" data-i18n="calcDpLabel">نسبة المقدم</label>
+                <output id="dp-out" class="num bronze">20%</output>
               </div>
-              <div class="seg-group" id="dp-pills">
-                <button type="button" class="seg" data-dp="0">0%</button>
-                <button type="button" class="seg" data-dp="1.5">1.5%</button>
-                <button type="button" class="seg" data-dp="5">5%</button>
-                <button type="button" class="seg active" data-dp="10">10%</button>
-                <button type="button" class="seg" data-dp="15">15%</button>
-              </div>
+              <input id="dp-range" type="range" min="10" max="50" step="5" value="20" />
             </div>
 
             <div class="ctrl">
-              <div class="ctrl-top">
-                <span data-i18n="yearsLabel">سنوات التقسيط</span>
-                <strong id="years-display" class="tabular">8 سنين</strong>
+              <div class="ctrl-row">
+                <span data-i18n="calcYearsLabel">فترة السداد التقديرية</span>
+                <span id="years-out" class="num">5 سنين</span>
               </div>
-              <div class="seg-group" id="years-pills">
-                <button type="button" class="seg" data-years="6">6</button>
-                <button type="button" class="seg" data-years="7">7</button>
-                <button type="button" class="seg active" data-years="8">8</button>
-                <button type="button" class="seg" data-years="10">10</button>
-                <button type="button" class="seg" data-years="12">12</button>
+              <div class="years-bar" id="years-bar">
+                <button type="button" data-y="1">1</button>
+                <button type="button" data-y="3">3</button>
+                <button type="button" class="active" data-y="5">5</button>
+                <button type="button" data-y="6">6</button>
+                <button type="button" data-y="8">8</button>
               </div>
             </div>
           </div>
+        </div>
 
-          <div class="calc-summary rounded">
-            <div class="sum-unit">
-              <span data-i18n="selectedUnitLabel">نوع الوحدة</span>
-              <strong id="selected-unit-label"></strong>
+        <aside class="calc-panel">
+          <div class="panel-top">
+            <span class="panel-code num" id="panel-code">WC-1038</span>
+            <span class="panel-price num" id="panel-total"></span>
+          </div>
+
+          <div class="panel-main">
+            <span class="panel-label" data-i18n="panelDpLabel">قيمة المقدم عند التعاقد</span>
+            <strong class="panel-figure num" id="panel-dp"></strong>
+          </div>
+
+          <div class="panel-bar" aria-hidden="true">
+            <div id="panel-bar-fill"></div>
+          </div>
+
+          <div class="panel-rows">
+            <div class="panel-row">
+              <span data-i18n="panelMonthly">القسط الشهري التقديري</span>
+              <strong class="num" id="panel-monthly"></strong>
             </div>
-
-            <div class="sum-big">
-              <span data-i18n="dpAmountLabel">المقدم عند التعاقد</span>
-              <strong id="dp-amount" class="tabular"></strong>
+            <div class="panel-row">
+              <span data-i18n="panelQuarterly">القسط الربع سنوي</span>
+              <strong class="num" id="panel-quarterly"></strong>
             </div>
+          </div>
 
-            <div class="sum-split">
-              <div>
-                <span data-i18n="monthlyLabel">القسط الشهري التقديري</span>
-                <strong id="monthly-amount" class="tabular"></strong>
-              </div>
-              <div>
-                <span data-i18n="quarterlyLabel">القسط الربع سنوي</span>
-                <strong id="quarterly-amount" class="tabular"></strong>
-              </div>
+          <button type="button" id="calc-send" class="btn-bronze btn-block" data-i18n="panelCta">ابعت الحسبة على واتساب</button>
+          <p class="panel-note" data-i18n="panelNote">حسبة استرشادية للمقارنة — شروط السداد الفعلية يتم تأكيدها لكل وحدة مع فريق ويست كابيتال.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Private Office & Callback Band -->
+    <section class="section section-obsidian" id="office">
+      <div class="container office-grid">
+        <div class="office-info">
+          <span class="kicker" data-i18n="offKicker">مكتبنا المباشر</span>
+          <h2 class="text-light" data-i18n="offTitle">احجز استشارة خاصة أو معاينة</h2>
+          <p class="off-lead" data-i18n="offLead">سيب رقمك وكود الوحدة اللي عجبتك (زي WC-1038)، ومستشارك في ويست كابيتال هيتواصل معاك بتفاصيل التوافر والميعاد.</p>
+
+          <dl class="office-details">
+            <div>
+              <dt data-i18n="addrLabel">العنوان</dt>
+              <dd data-i18n="addrVal">أجورا مول، الدور الثاني — الشيخ زايد، الجيزة</dd>
             </div>
+            <div>
+              <dt data-i18n="phoneLabel">واتساب / تليفون</dt>
+              <dd><a href="tel:+201002200212" class="num" dir="ltr">+20 100 220 0212</a></dd>
+            </div>
+            <div>
+              <dt data-i18n="emailLabel">الإيميل</dt>
+              <dd><a href="mailto:info@westcapital-eg.com" dir="ltr">info@westcapital-eg.com</a></dd>
+            </div>
+          </dl>
 
-            <button id="calc-wa-btn" type="button" class="btn-mm-red btn-full" data-i18n="sendPlanBtn">
-              ابعتلي تفاصيل الخطة على واتساب
-            </button>
-            <p class="sum-note" data-i18n="disclaimer">الأرقام استرشادية طبقاً للأسعار المعلنة بالسوق — التأكيد النهائي حسب التوافر الفعلي وقت الحجز.</p>
+          <div class="socials">
+            <a href="https://www.instagram.com/westcapitall" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.facebook.com/westcapitall/" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://www.linkedin.com/company/westcapitall/" target="_blank" rel="noopener">LinkedIn</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Band 5: كيف تصل إلى المشروع؟ (exact location_map_container) -->
-    <section class="mm-section section-gray" id="location">
-      <div class="mm-container location-grid">
-        <div class="location-copy">
-          <span class="kicker" data-i18n="locKicker">خريطة الموقع</span>
-          <h2 id="loc-title"></h2>
-          <p id="loc-sub" class="section-sub"></p>
-
-          <ul id="access-list" class="access-list"></ul>
-
-          <a id="loc-wa-btn" href="#" target="_blank" rel="noopener" class="btn-mm-outline-dark" data-i18n="locCta">
-            ابعتلي اللوكيشن على واتساب
-          </a>
-        </div>
-
-        <figure class="location-media rounded">
-          <img id="loc-img" src="" alt="" loading="lazy" />
-        </figure>
-      </div>
-    </section>
-
-    <!-- Band 6: أدخل بياناتك — طلب إعادة الاتصال -->
-    <section class="section-callback" id="callback">
-      <div class="mm-container callback-grid">
-        <div class="callback-copy">
-          <span class="kicker kicker-light" data-i18n="cbKicker">طلب إعادة الاتصال</span>
-          <h2 data-i18n="cbTitle">أدخل بياناتك وهنتواصل معاك خلال 24 ساعة</h2>
-          <p data-i18n="cbSub">سيبلنا اسمك ورقمك والوحدة اللي مهتم بيها، وهنبعتلك آخر الأسعار والبروشور الرسمي على واتساب.</p>
-        </div>
-
-        <form id="callback-form" class="callback-form rounded">
+        <form id="callback-form" class="office-form">
           <div class="form-row">
-            <input id="cb-first" type="text" placeholder="الاسم الأول" required />
-            <input id="cb-last" type="text" placeholder="اسم العيلة" />
+            <input id="cb-name" type="text" required placeholder="الاسم بالكامل" />
+            <input id="cb-phone" type="tel" required placeholder="رقم الموبايل / واتساب" dir="ltr" />
           </div>
-          <input id="cb-phone" type="tel" placeholder="رقم الموبايل / واتساب" dir="ltr" required />
-          <select id="cb-unit"></select>
-          <button type="submit" class="btn-mm-red btn-full" data-i18n="cbSubmit">أنا مهتم — ابعتلي التفاصيل</button>
+          <select id="cb-unit" class="clean-select dark-input"></select>
+          <textarea id="cb-note" rows="3" placeholder="ميعاد مناسب للمعاينة أو أي استفسار (اختياري)"></textarea>
+          <button type="submit" class="btn-bronze btn-block" data-i18n="offSubmit">ابعت الطلب مباشرة على واتساب</button>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- Exact Pure Black (#000000) Madinet Masr Footer -->
-  <footer class="mm-footer">
-    <div class="mm-container footer-grid">
-      <div class="footer-col">
-        <div class="logo-wrap footer-logo">
-          <span class="logo-mark" aria-hidden="true"></span>
-          <span id="footer-agency" class="logo-text"></span>
-        </div>
-        <p id="footer-bio" class="footer-bio"></p>
-      </div>
-
-      <div class="footer-col">
-        <h4 data-i18n="ftLinks">روابط سريعة</h4>
-        <ul>
-          <li><a href="#features" data-i18n="navFeatures">مميزات المشروع</a></li>
-          <li><a href="#units" data-i18n="navUnits">أنواع الوحدات</a></li>
-          <li><a href="#payment" data-i18n="navPayment">خطط الدفع</a></li>
-          <li><a href="#location" data-i18n="navLocation">الموقع</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4 data-i18n="ftContact">إتصل بنا</h4>
-        <a id="footer-phone" class="footer-phone tabular" href="#" target="_blank" rel="noopener" dir="ltr"></a>
-        <p id="footer-loc" class="footer-loc"></p>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <div class="mm-container footer-bottom-inner">
-        <span id="footer-copy"></span>
-        <span id="source-note" class="source-note"></span>
-      </div>
+  <footer class="wc-footer">
+    <div class="container footer-inner">
+      <img src="assets/wc/wc-logo.webp" alt="West Capital" class="wc-logo footer-logo" />
+      <p class="footer-meta" data-i18n="footerCopy">© 2026 West Capital Real Estate · From Land to Launch</p>
+      <p class="footer-preview" id="preview-note"></p>
     </div>
   </footer>
 
-  <script src="prospects.js?v=20261219-1"></script>
-  <script src="app.js?v=20261219-1"></script>
+  <!-- Effortless Slide-Over Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="unit-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <button type="button" class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+    <div class="drawer-media">
+      <img id="drawer-img" src="" alt="" />
+      <span class="drawer-code num" id="drawer-code"></span>
+    </div>
+    <div class="drawer-body">
+      <span class="kicker" id="drawer-badge"></span>
+      <h3 id="drawer-title"></h3>
+      <p class="drawer-loc" id="drawer-loc"></p>
+      <div class="drawer-price num" id="drawer-price"></div>
+      <div class="drawer-specs" id="drawer-specs"></div>
+      <p class="drawer-desc" id="drawer-desc"></p>
+      <div class="drawer-actions">
+        <a id="drawer-wa" href="#" target="_blank" rel="noopener" class="btn-bronze btn-block" data-i18n="drawerWa">اسأل عن الوحدة على واتساب</a>
+        <button type="button" id="drawer-calc" class="btn-outline-dark btn-block" data-i18n="drawerCalc">احسب خطة السداد</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="listings.js?v=20261219-wc1"></script>
+  <script src="app.js?v=20261219-wc1"></script>
 </body>
 </html>

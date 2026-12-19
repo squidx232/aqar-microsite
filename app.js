@@ -1,218 +1,179 @@
 (function () {
+  const listings = window.WC_LISTINGS || [];
+  const info = window.WC_INFO || { whatsapp: "201002200212" };
   const params = new URLSearchParams(window.location.search);
-  const slug = params.get("id") || "newcairo-compounds";
-  const prospects = window.PROSPECTS || {};
-  const data = prospects[slug] || prospects["newcairo-compounds"] || prospects[Object.keys(prospects)[0]];
-
-  if (!data) return;
 
   let lang = "ar";
   let currency = "EGP"; // EGP | SAR | AED
   let activeFilter = "all";
-  let selectedUnit = data.units[0];
-  let currentPriceEgp = selectedUnit.price;
-  let currentDpPercent = data.defaultDp != null ? data.defaultDp : 10;
-  let currentYears = data.defaultYears || 8;
+  let saleListings = listings.filter((x) => x.priceSale);
+  let calcCode = saleListings[0] ? saleListings[0].code : "";
+  let dpPct = 20;
+  let years = 5;
+  let activeDrawer = null;
 
-  // Approximate indicative display conversion rates
   const fx = {
-    EGP: { rate: 1, ar: "ج.م", en: "EGP", chipAr: "ج.م", chipEn: "EGP" },
-    SAR: { rate: 0.075, ar: "ر.س", en: "SAR", chipAr: "ر.س", chipEn: "SAR" },
-    AED: { rate: 0.073, ar: "د.إ", en: "AED", chipAr: "د.إ", chipEn: "AED" }
+    EGP: { rate: 1, ar: "ج.م", en: "EGP" },
+    SAR: { rate: 0.075, ar: "ر.س", en: "SAR" },
+    AED: { rate: 0.073, ar: "د.إ", en: "AED" }
   };
 
-  const i18n = {
+  const tMap = {
     ar: {
-      navFeatures: "مميزات المشروع",
-      navUnits: "أنواع الوحدات",
-      navPayment: "خطط الدفع",
-      navLocation: "الموقع",
-      headerCta: "احجز دلوقتي",
-      heroBuy: "سجل اهتمامك",
-      heroCalc: "احسب قسطك",
-      startPriceLabel: "إبتداءً من",
-      areaLabel: "المساحة بالمتر المربع",
-      paymentLabel: "خطة الدفع",
-      deliveryLabel: "ميعاد التسليم",
-      featuresKicker: "مميزات المشروع",
-      featuresTitlePrefix: "إيه اللي بيميز",
-      unitsKicker: "الوحدات والأسعار",
-      unitsTitle: "أنواع الوحدات",
-      filterAll: "الكل",
-      filterApt: "شقق",
-      filterDuplex: "دوبلكس / إس فيلا",
-      filterVilla: "تاون هاوس وفيلات",
-      imInterested: "أنا مهتم",
-      calcKicker: "خطط الدفع",
-      calcTitle: "اختر خطة الدفع اللي تريحك",
-      calcSub: "عدّل قيمة الوحدة ونسبة المقدم وعدد السنين عشان تشوف قسطك التقريبي قبل ما تكلمنا.",
-      unitPriceLabel: "قيمة الوحدة",
-      dpPercentLabel: "الدفعة الأولى (المقدم)",
-      yearsLabel: "سنوات التقسيط",
-      selectedUnitLabel: "نوع الوحدة",
-      dpAmountLabel: "المقدم عند التعاقد",
-      monthlyLabel: "القسط الشهري التقديري",
-      quarterlyLabel: "القسط الربع سنوي",
-      sendPlanBtn: "ابعتلي تفاصيل الخطة على واتساب",
-      disclaimer: "الأرقام استرشادية طبقاً للأسعار المعلنة بالسوق — التأكيد النهائي حسب التوافر الفعلي وقت الحجز.",
-      locKicker: "خريطة الموقع",
-      locTitlePrefix: "كيف تصل إلى",
-      locSub: "موقع مربوط بأهم المحاور والطرق الرئيسية عشان توصل بسرعة من أي مكان.",
-      locCta: "ابعتلي اللوكيشن على واتساب",
-      cbKicker: "طلب إعادة الاتصال",
-      cbTitle: "أدخل بياناتك وهنتواصل معاك خلال 24 ساعة",
-      cbSub: "سيبلنا اسمك ورقمك والوحدة اللي مهتم بيها، وهنبعتلك آخر الأسعار والبروشور الرسمي على واتساب.",
-      cbSubmit: "أنا مهتم — ابعتلي التفاصيل",
-      cbFirst: "الاسم الأول",
-      cbLast: "اسم العيلة",
+      pageTitle: "West Capital | مختارات عقارية حصرية — الشيخ زايد والقاهرة الجديدة",
+      navCollection: "المختارات الحصرية",
+      navCalc: "حاسبة السداد",
+      navOffice: "المكتب",
+      navBook: "احجز معاينة",
+      heroEyebrow: "الشيخ زايد · أكتوبر · القاهرة الجديدة",
+      heroTitle: "اختيارات عقارية حصرية، من الأرض لحد الاستلام",
+      heroLead: "أكتر من 10 سنين خبرة في سوق غرب وشرق القاهرة. شوف الوحدات المتاحة فعلياً بأسعارها الحقيقية وكود كل وحدة، واحجز معاينة مباشرة مع مستشارك على واتساب.",
+      heroExplore: "تصفح الوحدات المتاحة",
+      heroWa: "تواصل على واتساب",
+      statExpLabel: "الخبرة بالسوق",
+      statExpVal: "+10 سنين",
+      statUnitsLabel: "وحدات معروضة حالياً",
+      statZonesLabel: "نطاق التغطية",
+      statZonesVal: "زايد · التجمع الخامس",
+      statHqLabel: "مقر الشركة",
+      statHqVal: "Agora Mall — الشيخ زايد",
+      colKicker: "ملف الوحدات المباشرة",
+      colTitle: "مختارات ويست كابيتال الحصرية",
+      fAll: "الكل",
+      fSale: "للبيع",
+      fRent: "للإيجار",
+      fVilla: "فيلات مستقلة",
+      fOffice: "مكاتب إدارية",
+      saleBadge: "للبيع",
+      saleRentBadge: "بيع / إيجار",
+      rentBadge: "للإيجار",
+      perMonth: "/ شهرياً",
+      sqm: "م²",
+      calcKicker: "تخطيط مالي مبسط",
+      calcTitle: "احسب خطة السداد لأي وحدة بيع",
+      calcSub: "اختار أي وحدة بيع من المختارات، عدّل نسبة المقدم ومدة السداد، وابعت الحسبة بكود الوحدة مباشرة لفريق المبيعات.",
+      calcUnitLabel: "الوحدة المختارة",
+      calcDpLabel: "نسبة المقدم",
+      calcYearsLabel: "فترة السداد التقديرية",
+      panelDpLabel: "قيمة المقدم عند التعاقد",
+      panelMonthly: "القسط الشهري التقديري",
+      panelQuarterly: "القسط الربع سنوي",
+      panelCta: "ابعت الحسبة على واتساب",
+      panelNote: "حسبة استرشادية للمقارنة — شروط السداد الفعلية يتم تأكيدها لكل وحدة مع فريق ويست كابيتال.",
+      offKicker: "مكتبنا المباشر",
+      offTitle: "احجز استشارة خاصة أو معاينة",
+      offLead: "سيب رقمك وكود الوحدة اللي عجبتك (زي WC-1038)، ومستشارك في ويست كابيتال هيتواصل معاك بتفاصيل التوافر والميعاد.",
+      addrLabel: "العنوان",
+      addrVal: "أجورا مول، الدور الثاني — الشيخ زايد، الجيزة",
+      phoneLabel: "واتساب / تليفون",
+      emailLabel: "الإيميل",
+      cbName: "الاسم بالكامل",
       cbPhone: "رقم الموبايل / واتساب",
-      ftLinks: "روابط سريعة",
-      ftContact: "إتصل بنا",
+      cbNote: "ميعاد مناسب للمعاينة أو أي استفسار (اختياري)",
+      offSubmit: "ابعت الطلب مباشرة على واتساب",
+      drawerWa: "اسأل عن الوحدة على واتساب",
+      drawerCalc: "احسب خطة السداد",
       yearsWord: "سنين",
-      toggleLang: "EN",
-      sourceNote: "البيانات والأسعار استرشادية من السوق — معاينة خاصة"
+      yearWord: "سنة",
+      langToggle: "EN",
+      footerCopy: "© 2026 West Capital Real Estate · From Land to Launch",
+      previewNote: "معاينة خاصة مبنية بالكامل من صور وبيانات westcapital-eg.com"
     },
     en: {
-      navFeatures: "Highlights",
-      navUnits: "Unit Types",
-      navPayment: "Payment Plans",
-      navLocation: "Location",
-      headerCta: "Book Now",
-      heroBuy: "Register Interest",
-      heroCalc: "Calculate Plan",
-      startPriceLabel: "Starting From",
-      areaLabel: "Area (sqm)",
-      paymentLabel: "Payment Plan",
-      deliveryLabel: "Delivery",
-      featuresKicker: "Project Highlights",
-      featuresTitlePrefix: "What Makes",
-      unitsKicker: "Units & Pricing",
-      unitsTitle: "Unit Types",
-      filterAll: "All",
-      filterApt: "Apartments",
-      filterDuplex: "Duplex / S-Villa",
-      filterVilla: "Townhouse & Villas",
-      imInterested: "I'm Interested",
-      calcKicker: "Payment Plans",
-      calcTitle: "Choose Your Payment Plan",
-      calcSub: "Adjust unit price, down payment, and years to estimate your installments before reaching out.",
-      unitPriceLabel: "Unit Price",
-      dpPercentLabel: "Down Payment",
-      yearsLabel: "Installment Years",
-      selectedUnitLabel: "Unit Type",
-      dpAmountLabel: "Down Payment Due",
-      monthlyLabel: "Est. Monthly",
-      quarterlyLabel: "Quarterly",
-      sendPlanBtn: "Send Plan on WhatsApp",
-      disclaimer: "Indicative figures based on published market prices — final quotes confirmed against live inventory.",
-      locKicker: "Location Map",
-      locTitlePrefix: "How to Reach",
-      locSub: "Strategically connected to major axes and key destinations across Greater Cairo.",
-      locCta: "Request Location on WhatsApp",
-      cbKicker: "Request a Callback",
-      cbTitle: "Enter Your Details — We'll Reach You Within 24h",
-      cbSub: "Leave your name, mobile, and preferred unit type to receive live availability and the official brochure.",
-      cbSubmit: "I'm Interested — Send Details",
-      cbFirst: "First Name",
-      cbLast: "Last Name",
-      cbPhone: "Mobile / WhatsApp Number",
-      ftLinks: "Quick Links",
-      ftContact: "Contact Us",
+      pageTitle: "West Capital | Exclusive Real Estate — Sheikh Zayed & New Cairo",
+      navCollection: "Exclusive Collection",
+      navCalc: "Payment Planner",
+      navOffice: "Private Office",
+      navBook: "Book Viewing",
+      heroEyebrow: "Sheikh Zayed · 6th October · New Cairo",
+      heroTitle: "Private Real Estate Advisory, From Land to Launch",
+      heroLead: "Over 10 years advising buyers across West and East Cairo. Browse active listings with verified codes and pricing, then connect straight to your advisor on WhatsApp.",
+      heroExplore: "Explore Collection",
+      heroWa: "WhatsApp Direct",
+      statExpLabel: "Market Experience",
+      statExpVal: "10+ Years",
+      statUnitsLabel: "Featured Listings",
+      statZonesLabel: "Core Coverage",
+      statZonesVal: "Zayed · New Cairo",
+      statHqLabel: "Headquarters",
+      statHqVal: "Agora Mall, Zayed",
+      colKicker: "Direct Portfolio",
+      colTitle: "West Capital Exclusive Selection",
+      fAll: "All",
+      fSale: "For Sale",
+      fRent: "For Rent",
+      fVilla: "Standalone Villas",
+      fOffice: "Executive Offices",
+      saleBadge: "FOR SALE",
+      saleRentBadge: "SALE / RENT",
+      rentBadge: "FOR RENT",
+      perMonth: "/ mo",
+      sqm: "sqm",
+      calcKicker: "Financial Snapshot",
+      calcTitle: "Estimate Payment Terms for Sale Units",
+      calcSub: "Select any featured sale property, tune down payment and term length, and send the quote code straight to sales.",
+      calcUnitLabel: "Selected Property",
+      calcDpLabel: "Down Payment",
+      calcYearsLabel: "Estimated Term",
+      panelDpLabel: "Down Payment Due",
+      panelMonthly: "Est. Monthly",
+      panelQuarterly: "Quarterly",
+      panelCta: "Send Quote on WhatsApp",
+      panelNote: "Indicative comparison tool — actual terms confirmed per unit with West Capital.",
+      offKicker: "Direct Advisory",
+      offTitle: "Arrange a Private Consultation",
+      offLead: "Share your number and unit code (e.g. WC-1038), and a West Capital advisor will confirm availability and viewing times.",
+      addrLabel: "Address",
+      addrVal: "Agora Mall, 2nd Floor, First Al Sheikh Zayed, Giza",
+      phoneLabel: "WhatsApp / Call",
+      emailLabel: "Email",
+      cbName: "Full Name",
+      cbPhone: "Mobile / WhatsApp",
+      cbNote: "Preferred viewing time or notes (optional)",
+      offSubmit: "Send Request on WhatsApp",
+      drawerWa: "Enquire on WhatsApp",
+      drawerCalc: "Estimate Payment Plan",
       yearsWord: "Years",
-      toggleLang: "عربي",
-      sourceNote: "Indicative market preview — tailored edition"
+      yearWord: "Year",
+      langToggle: "عربي",
+      footerCopy: "© 2026 West Capital Real Estate · From Land to Launch",
+      previewNote: "Private preview built exclusively from westcapital-eg.com assets & listings"
     }
   };
 
-  function fmt(egpAmount) {
+  function money(egp) {
     const c = fx[currency];
-    const val = Math.round(egpAmount * c.rate);
-    return `${val.toLocaleString("en-US")} ${c[lang]}`;
+    return `${Math.round(egp * c.rate).toLocaleString("en-US")} ${c[lang]}`;
   }
 
-  function fmtShort(egpAmount) {
-    const c = fx[currency];
-    const val = egpAmount * c.rate;
-    if (val >= 1000000) {
-      const m = (val / 1000000).toFixed(1).replace(/\.0$/, "");
-      return lang === "ar" ? `${m} مليون ${c.ar}` : `${m}M ${c.en}`;
-    }
-    return fmt(egpAmount);
+  function waHref(text) {
+    return `https://wa.me/${info.whatsapp}?text=${encodeURIComponent(text)}`;
   }
 
-  function formatPhone(raw) {
-    const d = (raw || "").replace(/[^0-9]/g, "");
-    if (d.startsWith("20") && d.length === 12) {
-      return `+20 ${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8)}`;
-    }
-    return `+${d}`;
-  }
-
-  function waUrl(text) {
-    const cleanPhone = (data.whatsapp || "").replace(/[^0-9]/g, "");
-    return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(text)}`;
+  function listingPriceLabel(item) {
+    const t = tMap[lang];
+    if (item.deal === "sale") return money(item.priceSale);
+    return `${money(item.priceRent)} ${t.perMonth}`;
   }
 
   function renderText() {
-    const t = i18n[lang];
+    const t = tMap[lang];
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.getElementById("page-title").textContent = t.pageTitle;
+    document.getElementById("stat-count").textContent = listings.length;
+    document.getElementById("currency-btn").textContent = currency;
+    document.getElementById("lang-btn").textContent = t.langToggle;
 
-    document.getElementById("page-title").textContent = `${data.compound[lang]} | ${data.agency[lang]}`;
-    document.getElementById("agency-name").textContent = data.agency[lang];
-    document.getElementById("compound-monogram").textContent = data.monogram || data.compound.en.charAt(0);
-    document.getElementById("compound-developer").textContent = data.developer[lang];
-    document.getElementById("compound-location").textContent = data.location[lang];
-    document.getElementById("compound-name").textContent = data.compound[lang];
-    document.getElementById("compound-tagline").textContent = data.tagline[lang];
-
-    document.getElementById("hero-img").src = data.heroImage;
-    document.getElementById("hero-img").alt = data.compound[lang];
-    document.getElementById("feature-banner-img").src = data.featureImage || data.heroImage;
-    document.getElementById("feature-banner-img").alt = data.compound[lang];
-    document.getElementById("loc-img").src = data.locationImage || data.heroImage;
-    document.getElementById("loc-img").alt = data.location[lang];
-    document.querySelector(".location-media").classList.toggle("is-map", !!data.locationIsMap);
-
-    document.getElementById("stat-price").textContent = fmtShort(data.stats.startPrice);
-    document.getElementById("stat-area").textContent = data.areaRange[lang];
-    document.getElementById("stat-plan").textContent = `${data.stats.downPayment[lang]} / ${data.stats.years[lang]}`;
-    document.getElementById("stat-delivery").textContent = data.stats.delivery[lang];
-
-    document.getElementById("features-title").textContent =
-      lang === "ar"
-        ? `${t.featuresTitlePrefix} ${data.compound.ar}؟`
-        : `${t.featuresTitlePrefix} ${data.compound.en} Special?`;
-    document.getElementById("project-overview").textContent = data.overview[lang];
-
-    document.getElementById("loc-title").textContent = `${t.locTitlePrefix} ${data.compound[lang]}؟`;
-    document.getElementById("loc-sub").textContent = t.locSub;
-
-    document.getElementById("lang-toggle").textContent = t.toggleLang;
-    document.getElementById("currency-toggle").textContent = lang === "ar" ? fx[currency].chipAr : fx[currency].chipEn;
-
-    document.getElementById("cb-first").placeholder = t.cbFirst;
-    document.getElementById("cb-last").placeholder = t.cbLast;
+    document.getElementById("cb-name").placeholder = t.cbName;
     document.getElementById("cb-phone").placeholder = t.cbPhone;
+    document.getElementById("cb-note").placeholder = t.cbNote;
+    document.getElementById("preview-note").textContent = params.get("live") === "1" ? "" : t.previewNote;
 
-    document.getElementById("footer-agency").textContent = data.agency[lang];
-    document.getElementById("footer-bio").textContent = data.agencyBio[lang];
-    document.getElementById("footer-loc").textContent = data.location[lang];
-    document.getElementById("footer-copy").textContent = `© 2026 ${data.agency[lang]}`;
-    document.getElementById("source-note").textContent = params.get("live") === "1" ? "" : t.sourceNote;
-
-    const phoneEl = document.getElementById("footer-phone");
-    phoneEl.textContent = formatPhone(data.whatsapp);
-    const baseWaMsg =
+    document.getElementById("hero-wa").href = waHref(
       lang === "ar"
-        ? `مساء الخير يا فندم، مهتم بمشروع ${data.compound.ar} ومحتاج تفاصيل الأسعار والتوافر الحالي.`
-        : `Hello, I'm interested in ${data.compound.en} and would like the latest prices and availability.`;
-    phoneEl.href = waUrl(baseWaMsg);
-    document.getElementById("hdr-wa-icon").href = waUrl(baseWaMsg);
-    document.getElementById("loc-wa-btn").href = waUrl(
-      lang === "ar"
-        ? `مساء الخير، ممكن تبعتلي لوكيشن مشروع ${data.compound.ar} على الخريطة؟`
-        : `Hello, could you share the location pin for ${data.compound.en}?`
+        ? "مساء الخير ويست كابيتال، عايز استفسر عن الوحدات المتاحة حالياً."
+        : "Hello West Capital, I would like to enquire about your featured listings."
     );
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -221,193 +182,226 @@
     });
   }
 
-  function renderHighlights() {
-    const grid = document.getElementById("highlights-grid");
+  function renderGrid() {
+    const t = tMap[lang];
+    const grid = document.getElementById("listings-grid");
     grid.innerHTML = "";
-    data.highlights.forEach((h, i) => {
-      const card = document.createElement("div");
-      card.className = "mm-card";
-      card.innerHTML = `
-        <span class="card_number">${String(i + 1).padStart(2, "0")}</span>
-        <h3 class="card_title">${h.title[lang]}</h3>
-        <p class="card_description">${h.desc[lang]}</p>
-      `;
-      grid.appendChild(card);
+
+    const items = listings.filter((item) => {
+      if (activeFilter === "all") return true;
+      if (activeFilter === "sale") return item.deal === "sale";
+      if (activeFilter === "rent") return item.deal === "rent" || item.alsoRent;
+      return item.type === activeFilter;
     });
-  }
 
-  function renderUnits() {
-    const t = i18n[lang];
-    const grid = document.getElementById("units-grid");
-    grid.innerHTML = "";
-    const filtered = activeFilter === "all" ? data.units : data.units.filter((u) => u.category === activeFilter);
-
-    filtered.forEach((unit) => {
+    items.forEach((item) => {
       const card = document.createElement("article");
-      card.className = "unit-card";
+      card.className = "listing-card";
+      const badgeClass = item.deal === "rent" ? "listing-badge rent" : "listing-badge";
+      const badgeTxt = item.alsoRent ? t.saleRentBadge : item.deal === "rent" ? t.rentBadge : t.saleBadge;
+
       card.innerHTML = `
-        <div class="unit-media">
-          <img src="${unit.img}" alt="${unit.type[lang]}" loading="lazy" />
-          <span class="unit-tag">${unit.beds[lang]}</span>
+        <div class="listing-media">
+          <img src="${item.img}" alt="${item.title[lang]}" loading="lazy" />
+          <span class="${badgeClass}">${badgeTxt}</span>
+          <span class="listing-code num">${item.code}</span>
         </div>
-        <div class="unit-body">
-          <h3>${unit.type[lang]}</h3>
-          <p class="unit-desc">${unit.desc[lang]}</p>
-          <div class="unit-meta">
-            <span class="unit-area tabular">${unit.area[lang]}</span>
-            <strong class="unit-price tabular">${fmtShort(unit.price)}</strong>
+        <div class="listing-body">
+          <p class="listing-loc">${item.location[lang]}</p>
+          <h3 class="listing-title">${item.title[lang]}</h3>
+          <div class="listing-meta">
+            <strong class="listing-price num">${listingPriceLabel(item)}</strong>
+            <span class="listing-size num">${item.areaSqm.toLocaleString("en-US")} ${t.sqm}</span>
           </div>
-          <button type="button" class="unit-btn">${t.imInterested}</button>
         </div>
       `;
-      card.querySelector(".unit-btn").addEventListener("click", () => {
-        selectedUnit = unit;
-        currentPriceEgp = unit.price;
-        document.getElementById("price-range").value = currentPriceEgp;
-        document.getElementById("cb-unit").value = unit.type.en;
-        updateCalc();
-        document.getElementById("payment").scrollIntoView({ behavior: "smooth" });
-      });
+      card.addEventListener("click", () => openDrawer(item));
       grid.appendChild(card);
     });
-
-    const select = document.getElementById("cb-unit");
-    const prev = select.value;
-    select.innerHTML = "";
-    data.units.forEach((u) => {
-      const opt = document.createElement("option");
-      opt.value = u.type.en;
-      opt.textContent = `${u.type[lang]} — ${fmtShort(u.price)}`;
-      select.appendChild(opt);
-    });
-    if (prev && Array.from(select.options).some((o) => o.value === prev)) {
-      select.value = prev;
-    } else if (selectedUnit) {
-      select.value = selectedUnit.type.en;
-    }
   }
 
-  function renderAccess() {
-    const ul = document.getElementById("access-list");
-    ul.innerHTML = "";
-    data.access.forEach((item) => {
-      const li = document.createElement("li");
-      li.innerHTML = `
-        <span class="access-time tabular">${item.time[lang]}</span>
-        <span>${item.place[lang]}</span>
-      `;
-      ul.appendChild(li);
+  function renderSelects() {
+    const calcSel = document.getElementById("calc-unit");
+    calcSel.innerHTML = "";
+    saleListings.forEach((item) => {
+      const opt = document.createElement("option");
+      opt.value = item.code;
+      opt.textContent = `${item.code} — ${item.title[lang]} (${money(item.priceSale)})`;
+      calcSel.appendChild(opt);
     });
+    calcSel.value = calcCode;
+
+    const cbSel = document.getElementById("cb-unit");
+    const prev = cbSel.value;
+    cbSel.innerHTML = "";
+    listings.forEach((item) => {
+      const opt = document.createElement("option");
+      opt.value = item.code;
+      opt.textContent = `${item.code} — ${item.title[lang]}`;
+      cbSel.appendChild(opt);
+    });
+    if (prev && listings.some((x) => x.code === prev)) cbSel.value = prev;
   }
 
   function updateCalc() {
-    const t = i18n[lang];
-    const dpEgp = currentPriceEgp * (currentDpPercent / 100);
-    const restEgp = currentPriceEgp - dpEgp;
-    const monthlyEgp = restEgp / (currentYears * 12);
-    const quarterlyEgp = restEgp / (currentYears * 4);
+    const t = tMap[lang];
+    const item = saleListings.find((x) => x.code === calcCode) || saleListings[0];
+    if (!item) return;
 
-    document.getElementById("selected-unit-label").textContent = selectedUnit.type[lang];
-    document.getElementById("price-display").textContent = fmt(currentPriceEgp);
-    document.getElementById("dp-percent-display").textContent = `${currentDpPercent}%`;
-    document.getElementById("years-display").textContent = `${currentYears} ${t.yearsWord}`;
-    document.getElementById("dp-amount").textContent = fmt(dpEgp);
-    document.getElementById("monthly-amount").textContent = fmt(monthlyEgp);
-    document.getElementById("quarterly-amount").textContent = fmt(quarterlyEgp);
+    const total = item.priceSale;
+    const dp = total * (dpPct / 100);
+    const rest = total - dp;
+    const monthly = rest / (years * 12);
+    const quarterly = rest / (years * 4);
+
+    document.getElementById("dp-out").textContent = `${dpPct}%`;
+    document.getElementById("years-out").textContent = `${years} ${years === 1 ? t.yearWord : t.yearsWord}`;
+    document.getElementById("panel-code").textContent = item.code;
+    document.getElementById("panel-total").textContent = money(total);
+    document.getElementById("panel-dp").textContent = money(dp);
+    document.getElementById("panel-bar-fill").style.width = `${dpPct}%`;
+    document.getElementById("panel-monthly").textContent = money(monthly);
+    document.getElementById("panel-quarterly").textContent = money(quarterly);
+  }
+
+  function openDrawer(item) {
+    activeDrawer = item;
+    const t = tMap[lang];
+    document.getElementById("drawer-img").src = item.img;
+    document.getElementById("drawer-img").alt = item.title[lang];
+    document.getElementById("drawer-code").textContent = item.code;
+    document.getElementById("drawer-badge").textContent = item.alsoRent
+      ? t.saleRentBadge
+      : item.deal === "rent"
+        ? t.rentBadge
+        : t.saleBadge;
+    document.getElementById("drawer-title").textContent = item.title[lang];
+    document.getElementById("drawer-loc").textContent = item.location[lang];
+    document.getElementById("drawer-price").textContent = item.alsoRent
+      ? `${money(item.priceSale)} · ${money(item.priceRent)} ${t.perMonth}`
+      : listingPriceLabel(item);
+    document.getElementById("drawer-specs").innerHTML = item.specs[lang]
+      .map((s) => `<span>• ${s}</span>`)
+      .join("");
+    document.getElementById("drawer-desc").textContent = item.desc[lang];
+    document.getElementById("drawer-wa").href = waHref(
+      lang === "ar"
+        ? `مساء الخير ويست كابيتال، مهتم بالوحدة كود *${item.code}* (${item.title.ar}). ممكن تأكيد التوافر والسعر الحالي؟`
+        : `Hello West Capital, I'm enquiring about *${item.code}* (${item.title.en}). Please confirm live availability and pricing.`
+    );
+
+    const calcBtn = document.getElementById("drawer-calc");
+    calcBtn.style.display = item.priceSale ? "inline-flex" : "none";
+
+    document.getElementById("drawer-backdrop").hidden = false;
+    document.getElementById("unit-drawer").hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    document.getElementById("drawer-backdrop").hidden = true;
+    document.getElementById("unit-drawer").hidden = true;
+    document.body.style.overflow = "";
+    activeDrawer = null;
   }
 
   function setupEvents() {
     const header = document.getElementById("site-header");
     window.addEventListener("scroll", () => {
-      header.classList.toggle("scrolled", window.scrollY > 60);
+      header.classList.toggle("scrolled", window.scrollY > 56);
     });
 
-    const slider = document.getElementById("price-range");
-    const minP = Math.min(...data.units.map((u) => u.price));
-    const maxP = Math.max(...data.units.map((u) => u.price)) * 1.3;
-    slider.min = Math.max(2000000, Math.floor(minP * 0.85));
-    slider.max = Math.ceil(maxP);
-    slider.value = currentPriceEgp;
-    slider.addEventListener("input", (e) => {
-      currentPriceEgp = Number(e.target.value);
-      updateCalc();
-    });
-
-    document.querySelectorAll("#dp-pills .seg").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.dataset.dp) === Number(currentDpPercent));
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#dp-pills .seg").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentDpPercent = Number(btn.dataset.dp);
-        updateCalc();
-      });
-    });
-
-    document.querySelectorAll("#years-pills .seg").forEach((btn) => {
-      btn.classList.toggle("active", Number(btn.dataset.years) === Number(currentYears));
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#years-pills .seg").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentYears = Number(btn.dataset.years);
-        updateCalc();
-      });
-    });
-
-    document.querySelectorAll("#unit-filters .tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll("#unit-filters .tab").forEach((x) => x.classList.remove("active"));
-        tab.classList.add("active");
-        activeFilter = tab.dataset.filter;
-        renderUnits();
-      });
-    });
-
-    document.getElementById("lang-toggle").addEventListener("click", () => {
+    document.getElementById("lang-btn").addEventListener("click", () => {
       lang = lang === "ar" ? "en" : "ar";
       renderText();
-      renderHighlights();
-      renderUnits();
-      renderAccess();
+      renderGrid();
+      renderSelects();
       updateCalc();
+      if (activeDrawer) openDrawer(activeDrawer);
     });
 
-    document.getElementById("currency-toggle").addEventListener("click", () => {
-      const order = ["EGP", "SAR", "AED"];
-      currency = order[(order.indexOf(currency) + 1) % order.length];
+    document.getElementById("currency-btn").addEventListener("click", () => {
+      const seq = ["EGP", "SAR", "AED"];
+      currency = seq[(seq.indexOf(currency) + 1) % seq.length];
       renderText();
-      renderUnits();
+      renderGrid();
+      renderSelects();
+      updateCalc();
+      if (activeDrawer) openDrawer(activeDrawer);
+    });
+
+    document.querySelectorAll("#filter-bar .filter-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll("#filter-bar .filter-tab").forEach((b) => b.classList.remove("active"));
+        tab.classList.add("active");
+        activeFilter = tab.dataset.filter;
+        renderGrid();
+      });
+    });
+
+    document.getElementById("calc-unit").addEventListener("change", (e) => {
+      calcCode = e.target.value;
       updateCalc();
     });
 
-    document.getElementById("calc-wa-btn").addEventListener("click", () => {
-      const dpEgp = currentPriceEgp * (currentDpPercent / 100);
-      const monthlyEgp = (currentPriceEgp - dpEgp) / (currentYears * 12);
+    document.getElementById("dp-range").addEventListener("input", (e) => {
+      dpPct = Number(e.target.value);
+      updateCalc();
+    });
+
+    document.querySelectorAll("#years-bar button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#years-bar button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        years = Number(btn.dataset.y);
+        updateCalc();
+      });
+    });
+
+    document.getElementById("calc-send").addEventListener("click", () => {
+      const item = saleListings.find((x) => x.code === calcCode) || saleListings[0];
+      const dp = item.priceSale * (dpPct / 100);
+      const monthly = (item.priceSale - dp) / (years * 12);
       const msg =
         lang === "ar"
-          ? `مساء الخير ${data.agency.ar}،\nأنا مهتم بمشروع *${data.compound.ar}* (${selectedUnit.type.ar}).\n• قيمة الوحدة: ${fmt(currentPriceEgp)}\n• المقدم (${currentDpPercent}%): ${fmt(dpEgp)}\n• التقسيط: ${currentYears} سنين (~${fmt(monthlyEgp)} شهرياً)\nممكن تبعتولي التوافر الفعلي وتفاصيل الحجز؟`
-          : `Hi ${data.agency.en},\nI'm interested in *${data.compound.en}* (${selectedUnit.type.en}).\n• Price: ${fmt(currentPriceEgp)}\n• Down payment (${currentDpPercent}%): ${fmt(dpEgp)}\n• Term: ${currentYears} years (~${fmt(monthlyEgp)}/month)\nPlease share live availability and booking steps.`;
-      window.open(waUrl(msg), "_blank", "noopener");
+          ? `مساء الخير ويست كابيتال،\nمهتم بالوحدة *${item.code}* (${item.title.ar})\n• السعر: ${money(item.priceSale)}\n• المقدم (${dpPct}%): ${money(dp)}\n• المدة: ${years} سنين (~${money(monthly)} شهرياً)\nممكن تأكيد التوافر الفعلي وأنظمة السداد المتاحة؟`
+          : `Hello West Capital,\nEnquiring about *${item.code}* (${item.title.en})\n• Asking Price: ${money(item.priceSale)}\n• Down Payment (${dpPct}%): ${money(dp)}\n• Est. Term: ${years} yrs (~${money(monthly)}/mo)\nPlease confirm availability and actual payment terms.`;
+      window.open(waHref(msg), "_blank", "noopener");
     });
 
     document.getElementById("callback-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const first = document.getElementById("cb-first").value.trim();
-      const last = document.getElementById("cb-last").value.trim();
+      const name = document.getElementById("cb-name").value.trim();
       const phone = document.getElementById("cb-phone").value.trim();
-      const unitEn = document.getElementById("cb-unit").value;
-      const unitObj = data.units.find((u) => u.type.en === unitEn) || selectedUnit;
+      const code = document.getElementById("cb-unit").value;
+      const note = document.getElementById("cb-note").value.trim();
+      const item = listings.find((x) => x.code === code) || listings[0];
       const msg =
         lang === "ar"
-          ? `مساء الخير ${data.agency.ar}،\nاسمي: ${first} ${last}\nرقمي: ${phone}\nمهتم بـ: *${data.compound.ar}* — ${unitObj.type.ar} (تبدأ من ${fmtShort(unitObj.price)})\nممكن تكلموني وتبعتولي البروشور الرسمي وآخر الأسعار؟`
-          : `Hi ${data.agency.en},\nName: ${first} ${last}\nMobile: ${phone}\nInterested in: *${data.compound.en}* — ${unitObj.type.en} (from ${fmtShort(unitObj.price)})\nPlease call me back with the official brochure & live prices.`;
-      window.open(waUrl(msg), "_blank", "noopener");
+          ? `مساء الخير ويست كابيتال،\nاسمي: ${name}\nرقمي: ${phone}\nالوحدة: *${item.code}* — ${item.title.ar}${note ? `\nملاحظة: ${note}` : ""}\nممكن ترتيب معاينة أو تأكيد التوافر؟`
+          : `Hello West Capital,\nName: ${name}\nMobile: ${phone}\nUnit: *${item.code}* — ${item.title.en}${note ? `\nNote: ${note}` : ""}\nPlease confirm availability and viewing times.`;
+      window.open(waHref(msg), "_blank", "noopener");
+    });
+
+    document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+    document.getElementById("drawer-backdrop").addEventListener("click", closeDrawer);
+    document.getElementById("drawer-calc").addEventListener("click", () => {
+      if (activeDrawer && activeDrawer.priceSale) {
+        calcCode = activeDrawer.code;
+        document.getElementById("calc-unit").value = calcCode;
+        updateCalc();
+        closeDrawer();
+        document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDrawer();
     });
   }
 
   renderText();
-  renderHighlights();
-  renderUnits();
-  renderAccess();
+  renderGrid();
+  renderSelects();
   setupEvents();
   updateCalc();
 })();
