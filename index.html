@@ -6,14 +6,15 @@
   <title id="page-title">معاينة المشروع</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261218-3" />
+  <!-- Alexandria (sharp Egyptian geometric sans closest to Janna LT) + Montserrat (exact Madinet Masr numbers & English) -->
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261219-1" />
 </head>
 <body>
 
-  <!-- Floating Header (turns solid white on scroll, just like Madinet Masr) -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
+  <!-- Exact Madinet Masr Floating Inset Bordered Header -->
+  <header class="mm-header" id="site-header">
+    <div class="mm-header-inner">
       <a href="#top" class="logo-wrap">
         <span class="logo-mark" aria-hidden="true"></span>
         <span id="agency-name" class="logo-text"></span>
@@ -27,44 +28,61 @@
       </nav>
 
       <div class="header-actions">
-        <button id="currency-toggle" class="chip-btn" type="button" title="تغيير العملة">ج.م</button>
-        <button id="lang-toggle" class="chip-btn" type="button">EN</button>
-        <a href="#callback" class="btn-crimson btn-sm" data-i18n="headerCta">احجز وحدتك</a>
+        <button id="currency-toggle" class="hdr-chip" type="button" title="تغيير العملة">ج.م</button>
+        <button id="lang-toggle" class="hdr-chip" type="button">EN</button>
+        <a id="hdr-wa-icon" class="hdr-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm5.77 14.07c-.24.68-1.42 1.3-1.95 1.37-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.2-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.75 1.24 1.61 2 1.11.99 2.04 1.29 2.33 1.44.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.66-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+        </a>
+        <a href="#callback" class="btn-mm-hdr" data-i18n="headerCta">احجز دلوقتي</a>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Full-Bleed Hero Banner (Butterfly layout) -->
-    <section class="hero-banner">
-      <img id="hero-img" class="hero-bg" src="assets/pool.jpg" alt="" fetchpriority="high" />
-      <div class="hero-scrim"></div>
+    <!-- Band 1: Full-Viewport Hero Banner (exact Madinet Masr project_banner) -->
+    <section class="banner project_banner">
+      <img id="hero-img" class="banner_bg" src="" alt="" fetchpriority="high" />
+      <div class="banner_scrim"></div>
 
-      <div class="container hero-content">
-        <div class="hero-text">
-          <div class="hero-loc" id="compound-location"></div>
+      <div class="mm-container banner_head">
+        <div class="banner_content">
+          <div class="project_zone_badge">
+            <span id="compound-monogram" class="monogram"></span>
+            <div class="badge-meta">
+              <span id="compound-developer" class="badge-dev"></span>
+              <span id="compound-location" class="badge-loc"></span>
+            </div>
+          </div>
+
           <h1 id="compound-name"></h1>
           <p id="compound-tagline"></p>
 
-          <div class="hero-btns">
-            <a href="#callback" class="btn-crimson" data-i18n="heroBuy">سجل اهتمامك دلوقتي</a>
-            <a href="#payment" class="btn-outline-white" data-i18n="heroCalc">احسب قسطك بنفسك</a>
+          <div class="banner_cta_set">
+            <a href="#callback" class="btn-mm-white" data-i18n="heroBuy">سجل اهتمامك</a>
+            <a href="#payment" class="btn-mm-red" data-i18n="heroCalc">احسب قسطك</a>
+            <a href="#units" class="rounded_button light-outlines" aria-label="عرض الوحدات">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+              </svg>
+            </a>
           </div>
         </div>
 
-        <!-- Bottom Floating Key-Facts Strip -->
+        <!-- Exact Butterfly Bottom Unboxed Metrics Strip -->
         <div class="hero-facts">
           <div class="fact">
             <span class="fact-label" data-i18n="startPriceLabel">إبتداءً من</span>
             <strong id="stat-price" class="tabular"></strong>
           </div>
           <div class="fact">
-            <span class="fact-label" data-i18n="paymentLabel">خطة الدفع</span>
-            <strong id="stat-plan"></strong>
+            <span class="fact-label" data-i18n="areaLabel">المساحة بالمتر المربع</span>
+            <strong id="stat-area" class="tabular"></strong>
           </div>
           <div class="fact">
-            <span class="fact-label" data-i18n="areaLabel">المساحات</span>
-            <strong id="stat-area" class="tabular"></strong>
+            <span class="fact-label" data-i18n="paymentLabel">خطة الدفع</span>
+            <strong id="stat-plan"></strong>
           </div>
           <div class="fact">
             <span class="fact-label" data-i18n="deliveryLabel">ميعاد التسليم</span>
@@ -74,31 +92,39 @@
       </div>
     </section>
 
-    <!-- Section 2: إيه اللي بيميز المشروع؟ -->
-    <section class="section" id="features">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker" data-i18n="featuresKicker">مميزات المشروع</span>
-          <h2 id="features-title"></h2>
+    <!-- Band 2: إيه اللي بيميز [الكمبوند]؟ -->
+    <section class="mm-section" id="features">
+      <div class="mm-container">
+        <div class="section-head-split">
+          <div>
+            <span class="kicker" data-i18n="featuresKicker">مميزات المشروع</span>
+            <h2 id="features-title"></h2>
+          </div>
+          <p id="project-overview" class="section-sub"></p>
         </div>
 
-        <div id="highlights-grid" class="highlights-grid"></div>
+        <figure class="overview-media rounded">
+          <img id="feature-banner-img" src="" alt="" loading="lazy" />
+        </figure>
+
+        <!-- Exact Madinet Masr numbered cards (card_number / card_title / card_description) -->
+        <div id="highlights-grid" class="mm-cards-4"></div>
       </div>
     </section>
 
-    <!-- Section 3: أنواع الوحدات (Interactive Filters + Photo Cards) -->
-    <section class="section section-soft" id="units">
-      <div class="container">
-        <div class="section-head-row">
+    <!-- Band 3: أنواع الوحدات (exact zone-unit-types) -->
+    <section class="mm-section section-gray" id="units">
+      <div class="mm-container">
+        <div class="list_of_zone_header">
           <div>
-            <span class="kicker" data-i18n="unitsKicker">اختار اللي يناسب حياتك</span>
+            <span class="kicker" data-i18n="unitsKicker">الوحدات والأسعار</span>
             <h2 data-i18n="unitsTitle">أنواع الوحدات</h2>
           </div>
 
           <div class="filter-tabs" id="unit-filters" role="tablist">
             <button type="button" class="tab active" data-filter="all" data-i18n="filterAll">الكل</button>
             <button type="button" class="tab" data-filter="apartment" data-i18n="filterApt">شقق</button>
-            <button type="button" class="tab" data-filter="duplex" data-i18n="filterDuplex">دوبلكس وبنتهاوس</button>
+            <button type="button" class="tab" data-filter="duplex" data-i18n="filterDuplex">دوبلكس / بانو هاوس</button>
             <button type="button" class="tab" data-filter="villa" data-i18n="filterVilla">تاون هاوس وفيلات</button>
           </div>
         </div>
@@ -107,57 +133,59 @@
       </div>
     </section>
 
-    <!-- Section 4: اختر خطة الدفع -->
-    <section class="section" id="payment">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker" data-i18n="calcKicker">خطة الدفع</span>
-          <h2 data-i18n="calcTitle">اختار خطة الدفع اللي تريحك</h2>
-          <p class="section-sub" data-i18n="calcSub">عدّل السعر ونسبة المقدم وعدد السنين، وشوف قسطك التقريبي فوراً قبل ما تكلمنا.</p>
+    <!-- Band 4: اختر خطة الدفع (exact zone_payment_plans) -->
+    <section class="mm-section" id="payment">
+      <div class="mm-container">
+        <div class="section-head-split">
+          <div>
+            <span class="kicker" data-i18n="calcKicker">خطط الدفع</span>
+            <h2 data-i18n="calcTitle">اختر خطة الدفع اللي تريحك</h2>
+          </div>
+          <p class="section-sub" data-i18n="calcSub">عدّل قيمة الوحدة ونسبة المقدم وعدد السنين عشان تشوف قسطك التقريبي قبل ما تكلمنا.</p>
         </div>
 
-        <div class="calc-card">
+        <div class="calc-layout">
           <div class="calc-controls">
             <div class="ctrl">
               <div class="ctrl-top">
-                <label for="price-range" data-i18n="unitPriceLabel">سعر الوحدة</label>
+                <label for="price-range" data-i18n="unitPriceLabel">قيمة الوحدة</label>
                 <strong id="price-display" class="tabular crimson"></strong>
               </div>
-              <input id="price-range" type="range" min="2500000" max="30000000" step="250000" value="6500000" />
+              <input id="price-range" type="range" min="3000000" max="45000000" step="250000" value="10000000" />
             </div>
 
             <div class="ctrl">
               <div class="ctrl-top">
-                <span data-i18n="dpPercentLabel">نسبة المقدم</span>
+                <span data-i18n="dpPercentLabel">الدفعة الأولى (المقدم)</span>
                 <strong id="dp-percent-display" class="tabular">10%</strong>
               </div>
-              <div class="pill-group" id="dp-pills">
-                <button type="button" class="pill" data-dp="5">5%</button>
-                <button type="button" class="pill active" data-dp="10">10%</button>
-                <button type="button" class="pill" data-dp="15">15%</button>
-                <button type="button" class="pill" data-dp="20">20%</button>
-                <button type="button" class="pill" data-dp="25">25%</button>
+              <div class="seg-group" id="dp-pills">
+                <button type="button" class="seg" data-dp="0">0%</button>
+                <button type="button" class="seg" data-dp="1.5">1.5%</button>
+                <button type="button" class="seg" data-dp="5">5%</button>
+                <button type="button" class="seg active" data-dp="10">10%</button>
+                <button type="button" class="seg" data-dp="15">15%</button>
               </div>
             </div>
 
             <div class="ctrl">
               <div class="ctrl-top">
-                <span data-i18n="yearsLabel">سنين التقسيط</span>
+                <span data-i18n="yearsLabel">سنوات التقسيط</span>
                 <strong id="years-display" class="tabular">8 سنين</strong>
               </div>
-              <div class="pill-group" id="years-pills">
-                <button type="button" class="pill" data-years="6">6</button>
-                <button type="button" class="pill" data-years="7">7</button>
-                <button type="button" class="pill active" data-years="8">8</button>
-                <button type="button" class="pill" data-years="9">9</button>
-                <button type="button" class="pill" data-years="10">10</button>
+              <div class="seg-group" id="years-pills">
+                <button type="button" class="seg" data-years="6">6</button>
+                <button type="button" class="seg" data-years="7">7</button>
+                <button type="button" class="seg active" data-years="8">8</button>
+                <button type="button" class="seg" data-years="10">10</button>
+                <button type="button" class="seg" data-years="12">12</button>
               </div>
             </div>
           </div>
 
-          <div class="calc-summary">
+          <div class="calc-summary rounded">
             <div class="sum-unit">
-              <span data-i18n="selectedUnitLabel">الوحدة اللي اخترتها</span>
+              <span data-i18n="selectedUnitLabel">نوع الوحدة</span>
               <strong id="selected-unit-label"></strong>
             </div>
 
@@ -168,7 +196,7 @@
 
             <div class="sum-split">
               <div>
-                <span data-i18n="monthlyLabel">القسط الشهري</span>
+                <span data-i18n="monthlyLabel">القسط الشهري التقديري</span>
                 <strong id="monthly-amount" class="tabular"></strong>
               </div>
               <div>
@@ -177,63 +205,61 @@
               </div>
             </div>
 
-            <button id="calc-wa-btn" type="button" class="btn-crimson btn-full" data-i18n="sendPlanBtn">
-              ابعتلي التفاصيل على واتساب
+            <button id="calc-wa-btn" type="button" class="btn-mm-red btn-full" data-i18n="sendPlanBtn">
+              ابعتلي تفاصيل الخطة على واتساب
             </button>
-            <p class="sum-note" data-i18n="disclaimer">الأرقام تقريبية بدون فوائد، والتفاصيل النهائية حسب جدول التوافر وقت الحجز.</p>
+            <p class="sum-note" data-i18n="disclaimer">الأرقام استرشادية طبقاً للأسعار المعلنة بالسوق — التأكيد النهائي حسب التوافر الفعلي وقت الحجز.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: كيف تصل إلى المشروع؟ -->
-    <section class="section section-soft" id="location">
-      <div class="container">
-        <div class="location-grid">
-          <div class="location-copy">
-            <span class="kicker" data-i18n="locKicker">خريطة الموقع</span>
-            <h2 id="loc-title"></h2>
-            <p id="loc-sub" class="section-sub"></p>
+    <!-- Band 5: كيف تصل إلى المشروع؟ (exact location_map_container) -->
+    <section class="mm-section section-gray" id="location">
+      <div class="mm-container location-grid">
+        <div class="location-copy">
+          <span class="kicker" data-i18n="locKicker">خريطة الموقع</span>
+          <h2 id="loc-title"></h2>
+          <p id="loc-sub" class="section-sub"></p>
 
-            <ul id="access-list" class="access-list"></ul>
+          <ul id="access-list" class="access-list"></ul>
 
-            <a id="loc-wa-btn" href="#" target="_blank" rel="noopener" class="btn-outline-dark" data-i18n="locCta">
-              اطلب اللوكيشن على واتساب
-            </a>
-          </div>
-
-          <div class="location-media">
-            <img src="assets/community.jpg" alt="" loading="lazy" />
-          </div>
+          <a id="loc-wa-btn" href="#" target="_blank" rel="noopener" class="btn-mm-outline-dark" data-i18n="locCta">
+            ابعتلي اللوكيشن على واتساب
+          </a>
         </div>
+
+        <figure class="location-media rounded">
+          <img id="loc-img" src="" alt="" loading="lazy" />
+        </figure>
       </div>
     </section>
 
-    <!-- Section 6: أدخل بياناتك (Callback / WhatsApp Form) -->
+    <!-- Band 6: أدخل بياناتك — طلب إعادة الاتصال -->
     <section class="section-callback" id="callback">
-      <div class="container callback-grid">
+      <div class="mm-container callback-grid">
         <div class="callback-copy">
           <span class="kicker kicker-light" data-i18n="cbKicker">طلب إعادة الاتصال</span>
-          <h2 data-i18n="cbTitle">سجل بياناتك وهنكلمك خلال 24 ساعة</h2>
-          <p data-i18n="cbSub">سيبلنا اسمك ورقمك ونوع الوحدة اللي بتدور عليها، وفريقنا هيبعتلك الأسعار المتاحة وخطة السداد اللي تناسبك.</p>
+          <h2 data-i18n="cbTitle">أدخل بياناتك وهنتواصل معاك خلال 24 ساعة</h2>
+          <p data-i18n="cbSub">سيبلنا اسمك ورقمك والوحدة اللي مهتم بيها، وهنبعتلك آخر الأسعار والبروشور الرسمي على واتساب.</p>
         </div>
 
-        <form id="callback-form" class="callback-form">
+        <form id="callback-form" class="callback-form rounded">
           <div class="form-row">
             <input id="cb-first" type="text" placeholder="الاسم الأول" required />
             <input id="cb-last" type="text" placeholder="اسم العيلة" />
           </div>
           <input id="cb-phone" type="tel" placeholder="رقم الموبايل / واتساب" dir="ltr" required />
           <select id="cb-unit"></select>
-          <button type="submit" class="btn-crimson btn-full" data-i18n="cbSubmit">ابعت الطلب على واتساب</button>
+          <button type="submit" class="btn-mm-red btn-full" data-i18n="cbSubmit">أنا مهتم — ابعتلي التفاصيل</button>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- Dark Footer matching Madinet Masr (#141428) -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
+  <!-- Exact Pure Black (#000000) Madinet Masr Footer -->
+  <footer class="mm-footer">
+    <div class="mm-container footer-grid">
       <div class="footer-col">
         <div class="logo-wrap footer-logo">
           <span class="logo-mark" aria-hidden="true"></span>
@@ -253,21 +279,21 @@
       </div>
 
       <div class="footer-col">
-        <h4 data-i18n="ftContact">تواصل معانا</h4>
+        <h4 data-i18n="ftContact">إتصل بنا</h4>
         <a id="footer-phone" class="footer-phone tabular" href="#" target="_blank" rel="noopener" dir="ltr"></a>
         <p id="footer-loc" class="footer-loc"></p>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <div class="container footer-bottom-inner">
+      <div class="mm-container footer-bottom-inner">
         <span id="footer-copy"></span>
-        <span id="preview-note" class="preview-note"></span>
+        <span id="source-note" class="source-note"></span>
       </div>
     </div>
   </footer>
 
-  <script src="prospects.js?v=20261218-3"></script>
-  <script src="app.js?v=20261218-3"></script>
+  <script src="prospects.js?v=20261219-1"></script>
+  <script src="app.js?v=20261219-1"></script>
 </body>
 </html>
