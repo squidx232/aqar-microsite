@@ -580,5 +580,210 @@ window.PROSPECTS = {
       { time: { ar: "15 دقيقة", en: "15 Mins" }, place: { ar: "من الجامعة الأمريكية بالتجمع الخامس", en: "From AUC Fifth Settlement" } },
       { time: { ar: "20 دقيقة", en: "20 Mins" }, place: { ar: "من مطار القاهرة الدولي", en: "From Cairo International Airport" } }
     ]
+  },
+
+  "properties-today": {
+    agency: { ar: "بروبرتيز توداي", en: "Properties Today" },
+    whatsapp: "201095800091",
+    developer: { ar: "ماونتن فيو للتطوير العقاري", en: "Mountain View" },
+    compound: { ar: "ماونتن فيو آي سيتي أكتوبر", en: "Mountain View iCity October" },
+    location: { ar: "الشيخ زايد / 6 أكتوبر — أمام مول العرب", en: "Sheikh Zayed / 6th October" },
+    tagline: {
+      ar: "أكبر مجتمع متكامل من ماونتن فيو في غرب القاهرة بمقدم يبدأ من 10% وتقسيط حتى 8 سنين.",
+      en: "Mountain View's flagship West Cairo community with 10% down payment and up to 8-year plans."
+    },
+    overview: {
+      ar: "500 فدان متقسمة لجزر سكنية متصلة بمساحات خضرا وبحيرات وممشى بعيد تماماً عن حركة العربيات.",
+      en: "500 feddans of interconnected islands, parks, lagoons, and car-free pedestrian corniche."
+    },
+    images: { hero: "assets/community.jpg", banner: "assets/garden.jpg", location: "assets/pool.jpg" },
+    stats: {
+      startPriceEgp: 8900000,
+      areaRange: { ar: "115 – 320 م²", en: "115 – 320 sqm" },
+      plan: { ar: "10% مقدم / 8 سنين", en: "10% Down / 8 Yrs" },
+      delivery: { ar: "2027", en: "2027" }
+    },
+    defaultDp: 10,
+    defaultYears: 8,
+    highlights: [
+      { title: { ar: "موقع استراتيجي في الشيخ زايد", en: "Prime West Cairo" }, desc: { ar: "5 دقايق من مول العرب وميدان جهينة.", en: "5 minutes from Mall of Arabia and Juhayna Square." } },
+      { title: { ar: "فصل تام عن العربيات", en: "Car-Free Parks" }, desc: { ar: "طرق وممرات مخصصة للمشي والعجل وسط الخضرة.", en: "Dedicated pedestrian and cycling greenways." } },
+      { title: { ar: "كلوب بارك ونادي رياضي", en: "Club Park & Sports" }, desc: { ar: "أنشطة رياضية واجتماعية متكاملة لكل العيلة.", en: "Full sports and social facilities for families." } },
+      { title: { ar: "تسهيلات سداد مرنة", en: "8-Year Plans" }, desc: { ar: "مقدم 10% وأقساط متساوية حتى 8 سنين.", en: "10% down with equal installments up to 8 years." } }
+    ],
+    units: [
+      { category: "apartment", tag: { ar: "آي أبارتمنت", en: "iApartment" }, type: { ar: "شقة 3 غرف", en: "3-Bedroom Apt" }, desc: { ar: "فيو حديقة مركزي بتصميم عصري.", en: "Central park view with modern layout." }, area: { ar: "145 م²", en: "145 sqm" }, price: 8900000, image: "assets/apartment.jpg" },
+      { category: "villa", tag: { ar: "آي فيلا", en: "iVilla" }, type: { ar: "آي فيلا جاردن", en: "iVilla Garden" }, desc: { ar: "دورين بحديقة خاصة ومدخل مستقل.", en: "Two-level iVilla with private garden and entrance." }, area: { ar: "215 م²", en: "215 sqm" }, price: 15800000, image: "assets/townhouse.jpg" },
+      { category: "villa", tag: { ar: "فيلا مستقلة", en: "Standalone Villa" }, type: { ar: "فيلا مستقلة", en: "Standalone Villa" }, desc: { ar: "مساحة عائلية واسعة بخصوصية كاملة.", en: "Spacious family standalone villa." }, area: { ar: "295 م²", en: "295 sqm" }, price: 27500000, image: "assets/garden.jpg" }
+    ],
+    access: [
+      { time: { ar: "5 دقايق", en: "5 Mins" }, place: { ar: "من مول العرب وميدان جهينة", en: "From Mall of Arabia" } },
+      { time: { ar: "10 دقايق", en: "10 Mins" }, place: { ar: "من محور 26 يوليو", en: "From 26th of July Corridor" } },
+      { time: { ar: "15 دقيقة", en: "15 Mins" }, place: { ar: "من مطار سفنكس الدولي", en: "From Sphinx Airport" } }
+    ]
+  },
+
+  "naqla-real-estate": {
+    agency: { ar: "نقلة العقارية", en: "Naqla Real Estate" },
+    whatsapp: "201011114029",
+    developer: { ar: "تطوير مصر (Tatweer Misr)", en: "Tatweer Misr" },
+    compound: { ar: "بلوم فيلدز — مستقبل سيتي", en: "Bloomfields Mostakbal City" },
+    location: { ar: "مستقبل سيتي — بين التجمع والعاصمة", en: "Mostakbal City — New Cairo" },
+    tagline: {
+      ar: "شقق وفيلات في قلب مدينة المستقبل بجوار الجامعة الأمريكية الجديدة بأطول فترة سداد لـ 9 سنين.",
+      en: "Apartments & villas in Mostakbal City with educational campus and up to 9-year plans."
+    },
+    overview: {
+      ar: "415 فدان بتصميم معماري حديث ومجمع جامعات ومدارس دولية على بعد دقايق من العاصمة الإدارية.",
+      en: "415 feddans featuring an international educational zone minutes from the New Capital."
+    },
+    images: { hero: "assets/real/butterfly/hero.webp", banner: "assets/real/butterfly/ext1.webp", location: "assets/real/butterfly/ext2.jpg" },
+    stats: {
+      startPriceEgp: 7200000,
+      areaRange: { ar: "110 – 285 م²", en: "110 – 285 sqm" },
+      plan: { ar: "5% مقدم / 9 سنين", en: "5% Down / 9 Yrs" },
+      delivery: { ar: "2027", en: "2027" }
+    },
+    defaultDp: 5,
+    defaultYears: 9,
+    highlights: [
+      { title: { ar: "منطقة تعليمية متكاملة", en: "Education Hub" }, desc: { ar: "جامعات ومدارس دولية جوه الكمبوند.", en: "International schools and university campus inside." } },
+      { title: { ar: "جوار العاصمة الإدارية", en: "Next to New Capital" }, desc: { ar: "موقع استثماري قوي في قلب الامتداد الشرقي.", en: "High-growth East Cairo corridor." } },
+      { title: { ar: "تنوع شقق وفيلات", en: "Apartments & Villas" }, desc: { ar: "مساحات عملية تناسب السكن والاستثمار.", en: "Practical layouts for living or rental yield." } },
+      { title: { ar: "5% مقدم فقط", en: "5% Down Payment" }, desc: { ar: "تقسيط مريح حتى 9 سنين.", en: "Comfortable 9-year installment plan." } }
+    ],
+    units: [
+      { category: "apartment", tag: { ar: "شقة", en: "Apartment" }, type: { ar: "شقة غرفتين", en: "2-Bedroom Apt" }, desc: { ar: "تشطيب حديث بفيو مفتوح على اللاندسكيب.", en: "Modern layout overlooking green spine." }, area: { ar: "115 م²", en: "115 sqm" }, price: 7200000, image: "assets/apartment.jpg" },
+      { category: "duplex", tag: { ar: "دوبلكس", en: "Duplex" }, type: { ar: "دوبلكس بحديقة", en: "Garden Duplex" }, desc: { ar: "مساحة عائلية بحديقة خاصة.", en: "Family duplex with private garden." }, area: { ar: "205 م²", en: "205 sqm" }, price: 13400000, image: "assets/real/butterfly/pano.webp" },
+      { category: "villa", tag: { ar: "تاون هاوس", en: "Townhouse" }, type: { ar: "تاون هاوس", en: "Townhouse" }, desc: { ar: "خصوصية كاملة قريبة من الكلوب هاوس.", en: "Private townhouse near clubhouse." }, area: { ar: "240 م²", en: "240 sqm" }, price: 17900000, image: "assets/townhouse.jpg" }
+    ],
+    access: [
+      { time: { ar: "5 دقايق", en: "5 Mins" }, place: { ar: "من العاصمة الإدارية الجديدة", en: "From New Administrative Capital" } },
+      { time: { ar: "10 دقايق", en: "10 Mins" }, place: { ar: "من مدينتي وطريق السويس", en: "From Madinaty & Suez Road" } },
+      { time: { ar: "15 دقيقة", en: "15 Mins" }, place: { ar: "من الجامعة الأمريكية بالتجمع", en: "From AUC New Cairo" } }
+    ]
+  },
+
+  "al-diyar-alasrea": {
+    agency: { ar: "الديار العصرية للتسويق العقاري", en: "Al Diyar Al Asrea" },
+    whatsapp: "201008202789",
+    developer: { ar: "إعمار مصر (Emaar Misr)", en: "Emaar Misr" },
+    compound: { ar: "ميفيدا التجمع الخامس", en: "Mivida New Cairo" },
+    location: { ar: "التجمع الخامس — شارع التسعين الجنوبي", en: "New Cairo — South 90th Street" },
+    tagline: {
+      ar: "سكن جاهز وعايش على التسعين الجنوبي بجوار الجامعة الأمريكية، ببحيرات وحدائق وخدمات متكاملة.",
+      en: "Established luxury living on South 90th Street right beside AUC."
+    },
+    overview: {
+      ar: "مجتمع متكامل من إعمار مصر على مساحة 890 فدان، بيضم عيادات وإداري ومدارس دولية ومول تجاري شغال بالكامل.",
+      en: "890-feddan established community by Emaar Misr with medical, commercial, and international school hubs."
+    },
+    images: { hero: "assets/pool.jpg", banner: "assets/interior.jpg", location: "assets/facade.jpg" },
+    stats: {
+      startPriceEgp: 13200000,
+      areaRange: { ar: "130 – 350 م²", en: "130 – 350 sqm" },
+      plan: { ar: "استلام فوري / تسهيلات", en: "Ready / Flexible" },
+      delivery: { ar: "استلام فوري", en: "Ready to Move" }
+    },
+    defaultDp: 15,
+    defaultYears: 6,
+    highlights: [
+      { title: { ar: "كمبوند عايش وجاهز", en: "Live & Established" }, desc: { ar: "عاين وحدتك واستلم فوراً في أرقى مجتمع بالتجمع.", en: "Move-in ready community on South 90th." } },
+      { title: { ar: "بجوار الجامعة الأمريكية", en: "Beside AUC" }, desc: { ar: "أقوى موقع للسكن العائلي أو الاستثمار الإيجاري.", en: "Top address for families and rental income." } },
+      { title: { ar: "ذا ليك ديستريكت", en: "The Lake District" }, desc: { ar: "مطاعم وكافيهات وبحيرات صناعية شغالة يومياً.", en: "Active lakeside dining and retail destination." } },
+      { title: { ar: "إدارة وتشغيل إعمار", en: "Emaar Management" }, desc: { ar: "أعلى مستوى صيانة وأمن وخدمات فندقية.", en: "Signature Emaar facility management." } }
+    ],
+    units: [
+      { category: "apartment", tag: { ar: "استلام فوري", en: "Ready" }, type: { ar: "شقة 3 غرف", en: "3-Bedroom Apt" }, desc: { ar: "متشطبة بالكامل بالتكييفات فيو حدائق.", en: "Fully finished with ACs overlooking parks." }, area: { ar: "170 م²", en: "170 sqm" }, price: 13200000, image: "assets/interior.jpg" },
+      { category: "villa", tag: { ar: "تاون هاوس", en: "Townhouse" }, type: { ar: "تاون هاوس", en: "Townhouse" }, desc: { ar: "استلام فوري بحديقة خاصة.", en: "Ready townhouse with private garden." }, area: { ar: "235 م²", en: "235 sqm" }, price: 24500000, image: "assets/townhouse.jpg" },
+      { category: "villa", tag: { ar: "فيلا مستقلة", en: "Standalone Villa" }, type: { ar: "فيلا مستقلة", en: "Standalone Villa" }, desc: { ar: "فيلا فاخرة جاهزة للسكن الفوري.", en: "Luxury ready-to-move standalone villa." }, area: { ar: "340 م²", en: "340 sqm" }, price: 39000000, image: "assets/garden.jpg" }
+    ],
+    access: [
+      { time: { ar: "3 دقايق", en: "3 Mins" }, place: { ar: "من الجامعة الأمريكية بالتجمع", en: "From AUC New Cairo" } },
+      { time: { ar: "15 دقيقة", en: "15 Mins" }, place: { ar: "من مطار القاهرة الدولي", en: "From Cairo International Airport" } },
+      { time: { ar: "15 دقيقة", en: "15 Mins" }, place: { ar: "من العاصمة الإدارية الجديدة", en: "From New Capital" } }
+    ]
+  },
+
+  "makka-real-estate": {
+    agency: { ar: "مكة للاستثمار العقاري", en: "Makka Real Estate" },
+    whatsapp: "201140600003",
+    developer: { ar: "الأهلي صبور (Al Ahly Sabbour)", en: "Al Ahly Sabbour" },
+    compound: { ar: "كيفا — 6 أكتوبر", en: "Keeva 6th of October" },
+    location: { ar: "6 أكتوبر — على وصلة دهشور مباشرة", en: "6th of October — Dahshour Link" },
+    tagline: {
+      ar: "حياة هادية بلمسة ريفية حديثة على وصلة دهشور من الأهلي صبور، بمقدم 5% وتقسيط 8 سنين.",
+      en: "Modern countryside-inspired living on Dahshour Link by Al Ahly Sabbour."
+    },
+    overview: {
+      ar: "144 فدان في موقع استراتيجي بين الشيخ زايد وأكتوبر، على بعد دقايق من مول العرب ونادي الجزيرة الرياضي.",
+      en: "144 feddans strategically positioned between Sheikh Zayed and October."
+    },
+    images: { hero: "assets/facade.jpg", banner: "assets/townhouse.jpg", location: "assets/community.jpg" },
+    stats: {
+      startPriceEgp: 9500000,
+      areaRange: { ar: "120 – 330 م²", en: "120 – 330 sqm" },
+      plan: { ar: "5% مقدم / 8 سنين", en: "5% Down / 8 Yrs" },
+      delivery: { ar: "2027", en: "2027" }
+    },
+    defaultDp: 5,
+    defaultYears: 8,
+    highlights: [
+      { title: { ar: "مباشرة على وصلة دهشور", en: "Direct Dahshour Link" }, desc: { ar: "أمام مول العرب ودار الفؤاد على طول.", en: "Directly opposite Mall of Arabia." } },
+      { title: { ar: "اسم الأهلي صبور", en: "Al Ahly Sabbour" }, desc: { ar: "سجل تسليمات قوي وثقة في السوق المصري.", en: "Strong delivery track record across Egypt." } },
+      { title: { ar: "كثافة سكانية منخفضة", en: "Low Density" }, desc: { ar: "أغلب المشروع فيلات ومناطق خضرا.", en: "Majority villas and open landscaped spaces." } },
+      { title: { ar: "مقدم 5% وتقسيط 8 سنين", en: "5% Down / 8 Years" }, desc: { ar: "أقساط متساوية مريحة بدون فوائد.", en: "Zero-interest equal installments." } }
+    ],
+    units: [
+      { category: "apartment", tag: { ar: "شقة", en: "Apartment" }, type: { ar: "شقة 3 غرف", en: "3-Bedroom Apt" }, desc: { ar: "إطلالة مفتوحة على اللاندسكيب.", en: "Open landscape views." }, area: { ar: "155 م²", en: "155 sqm" }, price: 9500000, image: "assets/apartment.jpg" },
+      { category: "villa", tag: { ar: "تاون هاوس", en: "Townhouse" }, type: { ar: "تاون هاوس", en: "Townhouse" }, desc: { ar: "حديقة خاصة وتصميم عملي للعيلة.", en: "Private garden and family layout." }, area: { ar: "225 م²", en: "225 sqm" }, price: 17500000, image: "assets/townhouse.jpg" },
+      { category: "villa", tag: { ar: "فيلا مستقلة", en: "Standalone Villa" }, type: { ar: "فيلا مستقلة", en: "Standalone Villa" }, desc: { ar: "خصوصية كاملة ومساحات واسعة.", en: "Full privacy and spacious yard." }, area: { ar: "310 م²", en: "310 sqm" }, price: 28000000, image: "assets/garden.jpg" }
+    ],
+    access: [
+      { time: { ar: "5 دقايق", en: "5 Mins" }, place: { ar: "من مول العرب وميدان جهينة", en: "From Mall of Arabia & Juhayna Sq." } },
+      { time: { ar: "7 دقايق", en: "7 Mins" }, place: { ar: "من مدينة الإنتاج الإعلامي ومول مصر", en: "From Mall of Egypt" } },
+      { time: { ar: "15 دقيقة", en: "15 Mins" }, place: { ar: "من القرية الذكية ومحور 26 يوليو", en: "From Smart Village" } }
+    ]
+  },
+
+  "larsa-real-estate": {
+    agency: { ar: "لارسا العقارية", en: "Larsa Real Estate" },
+    whatsapp: "201108569716",
+    developer: { ar: "بالم هيلز للتعمير", en: "Palm Hills Developments" },
+    compound: { ar: "ذا كراون — الشيخ زايد", en: "The Crown Palm Hills" },
+    location: { ar: "الشيخ زايد — الحزام الأخضر", en: "Sheikh Zayed — Green Belt" },
+    tagline: {
+      ar: "أرقى كمبوند فيلات فقط في الشيخ زايد على مساحة 190 فدان من بالم هيلز بإطلالة على أهرامات الجيزة.",
+      en: "Exclusive all-villa 190-feddan enclave in Sheikh Zayed by Palm Hills."
+    },
+    overview: {
+      ar: "مجتمع فيلات بالكامل على ربوة عالية في الشيخ زايد، بجوار نادي الجزيرة وبالم هيلز جولف، بتسهيلات لـ 8 سنين.",
+      en: "Elevated all-villa community next to Gezira Club and Palm Hills Golf."
+    },
+    images: { hero: "assets/garden.jpg", banner: "assets/pool.jpg", location: "assets/townhouse.jpg" },
+    stats: {
+      startPriceEgp: 22000000,
+      areaRange: { ar: "210 – 450 م²", en: "210 – 450 sqm" },
+      plan: { ar: "10% مقدم / 8 سنين", en: "10% Down / 8 Yrs" },
+      delivery: { ar: "استلام قريب", en: "Near Delivery" }
+    },
+    defaultDp: 10,
+    defaultYears: 8,
+    highlights: [
+      { title: { ar: "مجتمع فيلات فقط", en: "Villas-Only Community" }, desc: { ar: "خصوصية وهدوء تام بدون أي عمارات.", en: "Total privacy with zero apartment blocks." } },
+      { title: { ar: "جوار نادي الجزيرة وجولف بالم هيلز", en: "Golf & Club Access" }, desc: { ar: "مجاورة مباشرة لأرقى النوادي في غرب القاهرة.", en: "Beside West Cairo's top clubs and golf course." } },
+      { title: { ar: "موقع مرتفع بإطلالة مفتوحة", en: "Elevated Views" }, desc: { ar: "إطلالة بانوراما على الشيخ زايد والأهرامات.", en: "Panoramic views over Sheikh Zayed." } },
+      { title: { ar: "تسهيلات على 8 سنين", en: "8-Year Payment" }, desc: { ar: "تعاقد بمقدم 10% وأقساط مريحة.", en: "10% down with 8-year installments." } }
+    ],
+    units: [
+      { category: "villa", tag: { ar: "تاون هاوس", en: "Townhouse" }, type: { ar: "تاون هاوس", en: "Townhouse" }, desc: { ar: "فيلا تاون هاوس في قلب ذا كراون.", en: "Townhouse inside The Crown." }, area: { ar: "215 م²", en: "215 sqm" }, price: 22000000, image: "assets/townhouse.jpg" },
+      { category: "villa", tag: { ar: "توين هاوس", en: "Twin House" }, type: { ar: "توين هاوس", en: "Twin House" }, desc: { ar: "حديقة واسعة وإطلالة على البوليفارد.", en: "Spacious garden and boulevard views." }, area: { ar: "275 م²", en: "275 sqm" }, price: 29500000, image: "assets/facade.jpg" },
+      { category: "villa", tag: { ar: "فيلا مستقلة", en: "Standalone Villa" }, type: { ar: "فيلا مستقلة", en: "Standalone Villa" }, desc: { ar: "أفخم فئة من الفيلات المستقلة في الشيخ زايد.", en: "Flagship standalone villa in Sheikh Zayed." }, area: { ar: "385 م²", en: "385 sqm" }, price: 44000000, image: "assets/garden.jpg" }
+    ],
+    access: [
+      { time: { ar: "5 دقايق", en: "5 Mins" }, place: { ar: "من محور 26 يوليو والطريق الدائري", en: "From 26th of July & Ring Road" } },
+      { time: { ar: "7 دقايق", en: "7 Mins" }, place: { ar: "من هايبر وان وأركان بلازا", en: "From Hyper One & Arkan Plaza" } },
+      { time: { ar: "10 دقايق", en: "10 Mins" }, place: { ar: "من أهرامات الجيزة والمتحف الكبير", en: "From Giza Pyramids & GEM" } }
+    ]
   }
 };
